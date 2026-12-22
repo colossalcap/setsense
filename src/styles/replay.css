@@ -1,0 +1,163 @@
+/* Stick-figure replay (10a). Kept apart from global.css so it doesn't clash with other branches. */
+.replay-card {
+  gap: 0.75rem;
+}
+
+.replay-figure {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--bg);
+  border-radius: calc(var(--radius) - 0.25rem);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.replay-machine,
+.replay-floor {
+  stroke: var(--border);
+  stroke-width: 5;
+}
+
+/* The good rep: thinner, dashed and green, so it reads as a guide behind the rep to check.
+   The dashes tell the two figures apart without relying on colour, and at full opacity the
+   green keeps above 3:1 contrast against the background. */
+.replay-good {
+  stroke: var(--good);
+  stroke-width: 5;
+  stroke-dasharray: 8 6;
+}
+
+/* The rep to check: thick and orange, labelled with "!" in the legend below. */
+.replay-check {
+  stroke: var(--check);
+  stroke-width: 8;
+}
+
+.replay-check circle {
+  fill: var(--surface);
+}
+
+/* A clean rep replayed on its own when no rep was flagged. */
+.replay-clean {
+  stroke: var(--good);
+  stroke-width: 8;
+}
+
+.replay-clean circle {
+  fill: var(--surface);
+}
+
+.swatch.clean {
+  border-top: 6px solid var(--good);
+}
+
+.replay-good circle {
+  fill: none;
+}
+
+.replay-handle {
+  stroke-width: 5;
+}
+
+.replay-depth {
+  stroke: var(--check);
+  stroke-width: 3;
+  stroke-dasharray: 5 5;
+}
+
+.replay-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.replay-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.swatch {
+  flex: none;
+  width: 1.75rem;
+  border-top: 6px solid var(--check);
+  border-radius: 3px;
+}
+
+.swatch.good {
+  border-top: 4px dashed var(--good);
+}
+
+.swatch.depth {
+  border-top: 3px dashed var(--check);
+}
+
+.replay-times {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.replay-time-label {
+  width: 3.75rem;
+}
+
+.replay-time-value {
+  width: 2.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Follows the replay clock every frame, so no easing. */
+.speed-bar > .replay-fill {
+  transition: none;
+}
+
+.replay-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Slow motion switched on: same blue fill as a chosen option. */
+.replay-controls .big-button[aria-pressed='true'] {
+  border-color: var(--primary);
+  background: var(--good-bg);
+  color: var(--primary);
+}
+
+.replay-heading {
+  margin: 0;
+}
+
+.replay-sentence {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Effort as a plain word (report issue 13): same pill shape as a status chip, no "!" or orange. */
+.effort-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  padding: 0.375rem 0.875rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* The rep being replayed keeps its orange line colour, without the dashed "check" outline. */
+.replay-times .speed-bar.check {
+  outline: none;
+}
+
+.replay-times > .meta {
+  font-size: 0.875rem;
+}

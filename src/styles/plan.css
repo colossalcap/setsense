@@ -1,0 +1,582 @@
+/* Today's plan (4). A calm fitness-app dashboard, while semantic action colours stay shared. */
+.plan-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: -0.25rem -1.125rem 0.15rem;
+  min-height: 13.75rem;
+  padding: 1.1rem 1.125rem 1.2rem;
+  overflow: hidden;
+  border-radius: 0 0 1.75rem 1.75rem;
+  background: #fffefa;
+  box-shadow: 0 13px 34px rgb(50 45 38 / 0.09);
+}
+
+.plan-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(255 254 250 / 0.98) 0%, rgb(255 254 250 / 0.92) 36%, rgb(255 254 250 / 0.25) 72%, transparent 100%);
+  pointer-events: none;
+}
+
+.plan-eyebrow {
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.plan-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.plan-title-row h1 {
+  margin: 0;
+  max-width: 10rem;
+  font-size: 1.85rem;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.plan-date {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  align-self: flex-start;
+  padding: 0.4rem 0.65rem;
+  border-radius: 999px;
+  background: rgb(255 254 250 / 0.82);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 3;
+}
+
+.plan-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% center;
+  filter: saturate(0.92) contrast(0.96);
+}
+
+.plan-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+}
+
+.gym-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgb(255 254 250 / 0.88);
+  box-shadow: 0 4px 12px rgb(29 78 216 / 0.08);
+}
+
+.plan-hero .info-chips {
+  gap: 0.4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.plan-hero .info-chips li {
+  background: rgb(255 254 250 / 0.82);
+  border-color: rgb(201 206 214 / 0.72);
+  font-size: 0.875rem;
+}
+
+/* Invisible but on top, so tapping the chip opens the phone's own picker. */
+.gym-chip select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.scan-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.scan-icon-wrap {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13);
+}
+
+.scan-button-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.scan-button-copy small {
+  margin-bottom: 0.15rem;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.scan-button-copy strong {
+  font-size: 0.95rem;
+}
+
+.scan-button-arrow {
+  flex: 0 0 auto;
+  font-size: 1.25rem;
+}
+
+.plan-hero + .big-button.primary {
+  min-height: 4.25rem;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 1.25rem;
+}
+
+.plan-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.9rem;
+  padding-bottom: 0.125rem;
+  border-bottom: 1px solid rgb(201 206 214 / 0.7);
+}
+
+.plan-heading h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+  letter-spacing: -0.025em;
+}
+
+.plan-heading .meta {
+  font-size: 0.875rem;
+}
+
+.plan-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.65rem 3.1rem minmax(0, 1fr);
+  grid-template-areas:
+    'drag art info'
+    'drag art action';
+  align-items: center;
+  gap: 0.48rem;
+  min-height: 6.25rem;
+  padding: 0.62rem 0.65rem 0.62rem 0.3rem;
+  background: var(--surface);
+  border: 1px solid rgb(201 206 214 / 0.58);
+  border-radius: 1.15rem;
+  box-shadow: 0 8px 22px rgb(50 45 38 / 0.07);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, filter 0.18s ease;
+}
+
+.plan-row:not(.dragging):active {
+  transform: scale(0.99);
+  border-color: rgb(29 78 216 / 0.45);
+}
+
+.plan-row:not(.next) {
+  background:
+    linear-gradient(155deg, rgb(255 254 250 / 0.98), rgb(255 250 245 / 0.88));
+}
+
+.plan-row.next {
+  background:
+    radial-gradient(circle at 100% 100%, rgb(141 220 32 / 0.22), transparent 7rem),
+    linear-gradient(145deg, #f6ffdf, var(--good-bg));
+  border: 1px solid rgb(29 78 216 / 0.55);
+  box-shadow: 0 9px 24px rgb(29 78 216 / 0.13);
+  overflow: hidden;
+}
+
+.plan-row.next::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.25rem;
+  background: var(--primary);
+}
+
+.plan-list.is-dragging .plan-row:not(.dragging) {
+  opacity: 0.72;
+  filter: saturate(0.82);
+}
+
+.plan-row.dragging {
+  z-index: 20;
+  cursor: grabbing;
+  background: linear-gradient(145deg, #ffffff 0%, #e7f0ff 100%);
+  border-color: var(--primary);
+  outline: 2.5px solid var(--primary);
+  outline-offset: -1px;
+  will-change: transform, box-shadow;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  animation:
+    plan-drag-pickup 165ms cubic-bezier(0.2, 0.9, 0.2, 1) forwards,
+    plan-drag-hover 1.5s ease-in-out 165ms infinite;
+}
+
+.plan-row.next.dragging {
+  background:
+    radial-gradient(circle at 100% 100%, rgb(141 220 32 / 0.24), transparent 7rem),
+    linear-gradient(145deg, #f3ffe2 0%, #e1efff 100%);
+  border-color: var(--primary);
+}
+
+@keyframes plan-drag-pickup {
+  from {
+    transform: translate3d(0, var(--drag-y, 0px), 0) scale(1);
+    box-shadow: 0 8px 22px rgb(50 45 38 / 0.1);
+  }
+  to {
+    transform: translate3d(0, calc(var(--drag-y, 0px) - 4px), 0) scale(1.035);
+    box-shadow:
+      0 0 0 3.5px rgb(29 78 216 / 0.32),
+      0 18px 36px -6px rgb(20 35 80 / 0.28),
+      0 8px 18px -4px rgb(29 78 216 / 0.24);
+  }
+}
+
+@keyframes plan-drag-hover {
+  0%,
+  100% {
+    transform: translate3d(0, calc(var(--drag-y, 0px) - 4px), 0) scale(1.035);
+    box-shadow:
+      0 0 0 3.5px rgb(29 78 216 / 0.32),
+      0 18px 36px -6px rgb(20 35 80 / 0.28),
+      0 8px 18px -4px rgb(29 78 216 / 0.24);
+  }
+  50% {
+    transform: translate3d(0, calc(var(--drag-y, 0px) - 9px), 0) scale(1.045);
+    box-shadow:
+      0 0 0 5px rgb(29 78 216 / 0.44),
+      0 28px 48px -8px rgb(20 35 80 / 0.36),
+      0 14px 26px -6px rgb(29 78 216 / 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-row.dragging {
+    animation: none;
+    transform: translate3d(0, var(--drag-y, 0px), 0) scale(1.02);
+    box-shadow:
+      0 0 0 3.5px rgb(29 78 216 / 0.36),
+      0 16px 32px -6px rgb(20 35 80 / 0.28);
+  }
+}
+
+.drag-handle {
+  grid-area: drag;
+  flex: none;
+  width: 1.85rem;
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0.55rem;
+  color: #8a94a3;
+  font-size: 1.25rem;
+  cursor: grab;
+  touch-action: none; /* the finger drags the row, not the page */
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.plan-machine-art {
+  grid-area: art;
+  width: 3.1rem;
+  height: 3.1rem;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: linear-gradient(145deg, #f5f6f8, #e9ecf1);
+  box-shadow: inset 0 0 0 1px rgb(20 24 31 / 0.06);
+  transition: box-shadow 0.16s ease;
+}
+
+.plan-row.dragging .plan-machine-art {
+  box-shadow: inset 0 0 0 1.5px rgb(29 78 216 / 0.28), 0 4px 12px rgb(29 78 216 / 0.16);
+}
+
+.plan-machine-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.15rem;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgb(20 24 31 / 0.13));
+}
+
+.plan-row.dragging .drag-handle {
+  cursor: grabbing;
+  color: var(--primary);
+  background: rgb(29 78 216 / 0.14);
+}
+
+/* Started exercises keep their place: a padlock instead of the ≡ handle. */
+.drag-handle.locked {
+  display: grid;
+  place-items: center;
+  cursor: default;
+  touch-action: auto;
+}
+
+.drag-handle.locked svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.plan-info {
+  grid-area: info;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.plan-open-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.plan-open-trigger > strong {
+  letter-spacing: -0.01em;
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+.plan-chevron {
+  flex: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.plan-row.dragging .plan-chevron {
+  color: var(--primary);
+}
+
+.plan-info .meta {
+  margin-top: 0.12rem;
+  font-size: 0.875rem;
+  line-height: 1.28;
+}
+
+.up-next {
+  color: var(--primary);
+  margin-top: 0.12rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Orange is kept for warnings, so this is a plain outlined action. */
+.plan-row-actions {
+  grid-area: action;
+  justify-self: end;
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Plain outlined, like Taken? Swap, but red text: it takes the exercise off today's list. */
+.remove-link {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid rgb(185 28 28 / 0.25);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--danger);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.taken-link {
+  justify-self: end;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid rgb(20 24 31 / 0.13);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffefa, #faf8f4);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgb(20 24 31 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+.taken-link span {
+  color: var(--primary);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.swapped-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.undo-link {
+  padding: 0.25rem 0;
+  background: none;
+  border: 0;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Machine is taken (4a) sheet, on top of the shared .sheet styles. */
+.sheet-grip {
+  align-self: center;
+  width: 2.5rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.sheet-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  padding: 0.75rem var(--gap);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.sheet-option > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-option .meta {
+  font-size: 0.875rem;
+}
+
+.small-note {
+  font-size: 0.875rem;
+}
+
+.add-list {
+  gap: 0.25rem;
+}
+
+.add-option {
+  display: flex;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0 0.25rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.plan-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.125rem;
+  padding: 0.15rem 0 0.35rem;
+}
+
+.plan-actions .big-button {
+  gap: 0.45rem;
+  padding-inline: 0.7rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* Every exercise removed: no Scan or Log by hand until one is added. */
+.plan-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}

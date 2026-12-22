@@ -1,0 +1,76 @@
+/* Exercise done (12). Kept apart from global.css, like replay.css. */
+.done-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.done-heading h1 {
+  margin: 0;
+}
+
+/* Blue with a tick: the "all good" pairing used across the app. */
+.done-tick {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--good);
+  color: var(--on-primary);
+  font-size: 1.75rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgb(21 128 61 / 0.2);
+}
+
+.done-sets {
+  gap: 0;
+  margin: 0;
+  padding: 0.25rem var(--gap);
+  list-style: none;
+}
+
+.done-sets li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  gap: 0.5rem;
+  padding: 0.625rem 0;
+  font-size: 0.9375rem;
+}
+
+.done-sets li + li {
+  border-top: 1px solid var(--border);
+}
+
+.up-next-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem var(--gap) var(--gap);
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 22px rgb(29 78 216 / 0.1);
+}
+
+.up-next-card h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+/* Orange outline: a "check this" way round a problem, not the main path. */
+.swap-button {
+  background: var(--check-bg);
+  color: var(--check-text);
+  border: 2px solid var(--check);
+}
+
+.done-finish {
+  margin-top: auto;
+  padding: 0.75rem;
+  color: var(--primary);
+  font-weight: 700;
+  text-align: center;
+}

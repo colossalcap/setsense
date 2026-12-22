@@ -1,0 +1,406 @@
+/* Butter-smooth iOS-inspired page transitions (push, pop, tab crossfade, sheet modal). */
+:root {
+  --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ios-nav-ms: 360ms;
+  --ios-tab-ms: 220ms;
+  --ios-sheet-in-ms: 380ms;
+  --ios-sheet-out-ms: 320ms;
+}
+
+@keyframes ios-push-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ios-push-out {
+  from {
+    transform: translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+  to {
+    transform: translate3d(-26%, 0, 0);
+    filter: brightness(0.92);
+  }
+}
+
+@keyframes ios-pop-out {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes ios-pop-in {
+  from {
+    transform: translate3d(-26%, 0, 0);
+    filter: brightness(0.92);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes ios-tab-in {
+  from {
+    opacity: 0;
+    transform: scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ios-tab-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ios-sheet-in {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ios-sheet-out {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes ios-sheet-bg-out {
+  from {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  to {
+    transform: scale(0.965);
+    filter: brightness(0.92);
+  }
+}
+
+@keyframes ios-sheet-bg-in {
+  from {
+    transform: scale(0.965);
+    filter: brightness(0.92);
+  }
+  to {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes ios-bar-out {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ios-bar-in {
+  from {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* Mobile / Android phone: full-screen viewport slides while keeping the bottom tab bar pinned. */
+@media (max-width: 599px) {
+  .bottom-bar {
+    view-transition-name: app-bottom-bar;
+  }
+
+  ::view-transition-group(root) {
+    z-index: 1;
+    overflow: clip;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation-fill-mode: both;
+  }
+
+  ::view-transition-group(app-bottom-bar) {
+    z-index: 10;
+    animation-duration: 0ms;
+  }
+
+  ::view-transition-old(app-bottom-bar),
+  ::view-transition-new(app-bottom-bar) {
+    mix-blend-mode: normal;
+    animation-duration: 180ms;
+    animation-timing-function: var(--ios-ease);
+  }
+
+  ::view-transition-old(app-bottom-bar):only-child {
+    animation: ios-bar-out 240ms var(--ios-ease) both;
+  }
+
+  ::view-transition-new(app-bottom-bar):only-child {
+    animation: ios-bar-in 280ms var(--ios-ease) both;
+  }
+
+  html[data-nav='forward']::view-transition-old(root) {
+    z-index: 1;
+    animation: ios-push-out var(--ios-nav-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='forward']::view-transition-new(root) {
+    z-index: 2;
+    animation: ios-push-in var(--ios-nav-ms) var(--ios-ease) both;
+    box-shadow: -14px 0 36px rgb(15 23 42 / 0.16);
+  }
+
+  html[data-nav='back']::view-transition-old(root) {
+    z-index: 2;
+    animation: ios-pop-out var(--ios-nav-ms) var(--ios-ease) both;
+    box-shadow: -14px 0 36px rgb(15 23 42 / 0.16);
+  }
+
+  html[data-nav='back']::view-transition-new(root) {
+    z-index: 1;
+    animation: ios-pop-in var(--ios-nav-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='tab']::view-transition-old(root) {
+    z-index: 1;
+    animation: ios-tab-out var(--ios-tab-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='tab']::view-transition-new(root) {
+    z-index: 2;
+    animation: ios-tab-in var(--ios-tab-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='sheet-open']::view-transition-group(root),
+  html[data-nav='sheet-close']::view-transition-group(root) {
+    z-index: 10;
+  }
+
+  html[data-nav='sheet-open']::view-transition-group(app-bottom-bar),
+  html[data-nav='sheet-close']::view-transition-group(app-bottom-bar) {
+    z-index: 1;
+  }
+
+  html[data-nav='sheet-open']::view-transition-old(root) {
+    z-index: 1;
+    animation: ios-sheet-bg-out var(--ios-sheet-in-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='sheet-open']::view-transition-new(root) {
+    z-index: 2;
+    animation: ios-sheet-in var(--ios-sheet-in-ms) var(--ios-ease) both;
+    box-shadow: 0 -16px 40px rgb(15 23 42 / 0.18);
+  }
+
+  html[data-nav='sheet-close']::view-transition-old(root) {
+    z-index: 2;
+    animation: ios-sheet-out var(--ios-sheet-out-ms) var(--ios-ease) both;
+    box-shadow: 0 -16px 40px rgb(15 23 42 / 0.18);
+  }
+
+  html[data-nav='sheet-close']::view-transition-new(root) {
+    z-index: 1;
+    animation: ios-sheet-bg-in var(--ios-sheet-out-ms) var(--ios-ease) both;
+  }
+}
+
+/* Desktop phone preview frame: animate only the inner screen so the phone bezel stays still. */
+@media (min-width: 600px) {
+  .screen {
+    view-transition-name: app-screen;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  ::view-transition-group(app-screen) {
+    overflow: clip;
+    animation-duration: 0ms;
+  }
+
+  ::view-transition-old(app-screen),
+  ::view-transition-new(app-screen) {
+    mix-blend-mode: normal;
+    animation-fill-mode: both;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  html[data-nav='forward']::view-transition-old(app-screen) {
+    z-index: 1;
+    animation: ios-push-out var(--ios-nav-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='forward']::view-transition-new(app-screen) {
+    z-index: 2;
+    animation: ios-push-in var(--ios-nav-ms) var(--ios-ease) both;
+    box-shadow: -14px 0 36px rgb(15 23 42 / 0.16);
+  }
+
+  html[data-nav='back']::view-transition-old(app-screen) {
+    z-index: 2;
+    animation: ios-pop-out var(--ios-nav-ms) var(--ios-ease) both;
+    box-shadow: -14px 0 36px rgb(15 23 42 / 0.16);
+  }
+
+  html[data-nav='back']::view-transition-new(app-screen) {
+    z-index: 1;
+    animation: ios-pop-in var(--ios-nav-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='tab']::view-transition-old(app-screen) {
+    z-index: 1;
+    animation: ios-tab-out var(--ios-tab-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='tab']::view-transition-new(app-screen) {
+    z-index: 2;
+    animation: ios-tab-in var(--ios-tab-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='sheet-open']::view-transition-old(app-screen) {
+    z-index: 1;
+    animation: ios-sheet-bg-out var(--ios-sheet-in-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='sheet-open']::view-transition-new(app-screen) {
+    z-index: 2;
+    animation: ios-sheet-in var(--ios-sheet-in-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='sheet-close']::view-transition-old(app-screen) {
+    z-index: 2;
+    animation: ios-sheet-out var(--ios-sheet-out-ms) var(--ios-ease) both;
+  }
+
+  html[data-nav='sheet-close']::view-transition-new(app-screen) {
+    z-index: 1;
+    animation: ios-sheet-bg-in var(--ios-sheet-out-ms) var(--ios-ease) both;
+  }
+}
+
+/* Smooth iOS-style slide-up for bottom sheet dialogs (Taken? Swap, Finish workout?, etc.). */
+@keyframes sheet-rise {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sheet-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sheet[open] {
+  animation: sheet-rise 340ms var(--ios-ease) both;
+}
+
+.sheet[open]::backdrop {
+  animation: sheet-backdrop-in 260ms ease both;
+}
+
+/* Fallback CSS enter transitions for browsers without document.startViewTransition. */
+@keyframes nav-fb-in-right {
+  from {
+    opacity: 0.72;
+    transform: translate3d(28%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nav-fb-in-left {
+  from {
+    opacity: 0.72;
+    transform: translate3d(-22%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nav-fb-in-up {
+  from {
+    opacity: 0.85;
+    transform: translate3d(0, 18%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.screen.nav-fb-forward {
+  animation: nav-fb-in-right 320ms var(--ios-ease) both;
+}
+
+.screen.nav-fb-back {
+  animation: nav-fb-in-left 320ms var(--ios-ease) both;
+}
+
+.screen.nav-fb-tab {
+  animation: ios-tab-in var(--ios-tab-ms) var(--ios-ease) both;
+}
+
+.screen.nav-fb-sheet-open {
+  animation: nav-fb-in-up 340ms var(--ios-ease) both;
+}
+
+.screen.nav-fb-sheet-close {
+  animation: ios-tab-in 240ms var(--ios-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  .sheet[open],
+  .sheet[open]::backdrop,
+  .screen.nav-fb-forward,
+  .screen.nav-fb-back,
+  .screen.nav-fb-tab,
+  .screen.nav-fb-sheet-open,
+  .screen.nav-fb-sheet-close {
+    animation: none !important;
+  }
+}
