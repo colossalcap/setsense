@@ -2,6 +2,7 @@ import { useState } from 'react'
 import BigButton from '../components/BigButton.jsx'
 import CueGuide from '../components/CueGuide.jsx'
 import { getSettings } from '../data/settings.js'
+import { skipRest } from '../data/workout.js'
 import { CUES, unlockAudio } from '../tracking/cues.js'
 import { useInView } from '../tracking/simulatedPose.js'
 import '../styles/get-ready.css'
@@ -85,7 +86,7 @@ export default function GetReady() {
           Log by hand
         </BigButton>
         {/* Greyed out until SetSense can see you, so a set never starts uncounted. */}
-        <BigButton to={inView ? '/set' : undefined} disabled={!inView} onClick={unlockAudio}>
+        <BigButton to={inView ? '/set' : undefined} disabled={!inView} onClick={() => { unlockAudio(); skipRest() }}>
           Start set now
         </BigButton>
       </div>
