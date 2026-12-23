@@ -215,4 +215,38 @@ w.moveOnIfDone()
 assert.equal(w.currentExercise().machine, 'chest-press', 'nothing left: stays on the last one')
 assert.ok(w.workoutDone(), 'every set logged or skipped: the workout is done')
 w.finishWorkout()
+
+// Swapping what's up next also swaps the plan, so setting up the machine brought forward keeps both the
+// new order and its "swapped" mark, and the machine put off is still up next afterwards.
+const entry = (machine, plate, extra) => ({ machine, plate, targetReps: 10, targetSets: 3, ...extra })
+w.savePlan([entry('leg-press', 7), entry('chest-press', 5), entry('lat-pulldown', 6)])
+w.saveSet(set(10))
+w.swapUpNext()
+w.startNextExercise()
+w.startOnMachine('lat-pulldown', 6)
+assert.deepEqual(order(), ['leg-press', 'lat-pulldown', 'chest-press'], 'setup keeps the swapped order')
+assert.deepEqual([w.getWorkout().current, w.currentExercise().swapped], [1, true])
+w.finishWorkout()
+
+// Skipped sets survive a plan change, so a skipped exercise doesn't come back as up next.
+w.savePlan([entry('leg-press', 7), entry('chest-press', 5)])
+for (let i = 0; i < 3; i++) w.skipSet()
+w.savePlan([...w.getPlan(), entry('leg-curl', 5)])
+assert.equal(w.currentExercise().machine, 'chest-press', 'the skipped exercise stays skipped')
+w.finishWorkout()
+
+// 2-in-1 station: with no movement chosen it is the pulldown, and each movement has its own last plate.
+w.savePlan([entry('pulldown-row', 9)])
+w.saveSet({ ...set(10), plate: 9 })
+w.startOnMachine('pulldown-row', 9, 'pulldown')
+assert.equal(w.getWorkout().exercises.length, 1, 'choosing pulldown is not a second exercise')
+assert.equal(w.suggestedPlate(w.currentExercise()), 9, 'never suggests a plate setup cannot offer')
+w.finishWorkout()
+assert.match(w.plateLine(entry('pulldown-row', 5, { mode: 'pulldown' })), /^Last time plate 9 /)
+assert.match(w.plateLine(entry('pulldown-row', 5, { mode: 'row' })), /^Last time plate 7 /, 'the row keeps the plate logged earlier')
+
+// Swapping the station away and back keeps its movement, and leaves none on the other machine.
+const row = [entry('pulldown-row', 6, { mode: 'row' })]
+assert.equal(w.swapInPlan(row, 0, 'seated-row')[0].mode, undefined)
+assert.deepEqual(w.undoSwap(w.swapInPlan(row, 0, 'seated-row'), 0), row)
 console.log('workout ok')

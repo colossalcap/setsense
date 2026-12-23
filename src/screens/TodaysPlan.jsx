@@ -437,7 +437,7 @@ export default function TodaysPlan({ covered = false }) {
           const isDragging = draggingKey === key
           // After a set today, show the plate it was on: the next set starts there too (Log by hand).
           const lastPlate = sets.at(-1)?.plate
-          const plateText = lastPlate ? `Now on plate ${lastPlate} (${plateKg(entry.machine, lastPlate)} kg)` : plateLine(entry.machine, entry.plate)
+          const plateText = lastPlate ? `Now on plate ${lastPlate} (${plateKg(entry.machine, lastPlate)} kg)` : plateLine(entry)
           return (
             <li
               key={key}

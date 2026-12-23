@@ -33,7 +33,7 @@ function write(key, value) {
 
 /**
  * @typedef {{ machine: string, plate: number, targetReps: number, targetSets: number, restSec?: number,
- *   swappedFrom?: { machine: string, plate: number } }} PlanEntry swappedFrom: what Undo swap brings back
+ *   mode?: string | null, swappedFrom?: { machine: string, plate: number, mode?: string } }} PlanEntry swappedFrom: what Undo swap brings back
  * @typedef {{ reps: number, plate: number, effort: string, repMs: number[], flags: string[], replay?: object }} LoggedSet
  * @typedef {PlanEntry & { name: string, sets: LoggedSet[], baseline?: { ms: number, range: number }, swapped?: boolean, skipped?: number }} WorkoutExercise skipped: sets skipped on Log by hand
  * @typedef {{ started: number, current: number, restEndsAt: number, exercises: WorkoutExercise[] }} Workout
@@ -42,7 +42,8 @@ function write(key, value) {
 /** @returns {PlanEntry[]} */
 export const getPlan = () => read(PLAN, DEFAULT_PLAN)
 // Saving the plan also updates a workout in progress: exercises with no sets yet follow the plan's
-// new order, swaps and additions, while exercises that already have sets keep them.
+// new order, swaps and additions, while exercises that already have sets keep them. Skipped sets and
+// the "swapped" mark are not in the plan, so they are carried over.
 /** @param {PlanEntry[]} plan */
 export function savePlan(plan) {
   write(PLAN, plan)
@@ -50,11 +51,11 @@ export function savePlan(plan) {
   if (!w?.exercises?.length || w.archived) return // a finished workout is already in Logs
   const current = w.exercises[w.current]
   const started = w.exercises.filter((ex) => ex.sets.length > 0)
-  const used = new Set() // each logged exercise fills one plan entry, never two
+  const used = new Set() // each exercise fills one plan entry, never two
   const fromPlan = plan.map((p) => {
-    const ex = started.find((e) => !used.has(e) && sameExercise(e, p))
-    if (ex) used.add(ex)
-    return ex ?? fromEntry(p)
+    const ex = w.exercises.find((e) => !used.has(e) && sameExercise(e, p))
+    used.add(ex)
+    return ex?.sets.length ? ex : { ...fromEntry(p), skipped: ex?.skipped, swapped: ex?.swapped }
   })
   // Started exercises that are no longer in the plan (swapped away after a set) stay in the log.
   w.exercises = [...started.filter((ex) => !fromPlan.includes(ex)), ...fromPlan]
@@ -74,16 +75,17 @@ export const isDone = (ex) => ex.sets.length + (ex.skipped ?? 0) >= ex.targetSet
 export const workoutDone = () => load().exercises.every(isDone)
 
 // One exercise = one machine plus, on the 2-in-1 station, one movement.
-/** @param {{ machine: string, mode?: string | null }} a @param {{ machine: string, mode?: string | null }} b */
-export const sameExercise = (a, b) => a.machine === b.machine && (a.mode ?? null) === (b.mode ?? null)
+// The station counts as the pulldown until a movement is chosen; other machines have no movement.
 /** A stable key for lists. @param {{ machine: string, mode?: string | null }} e */
-export const exerciseKey = (e) => `${e.machine}${e.mode ? `-${e.mode}` : ''}`
+export const exerciseKey = (e) => (e.machine === 'pulldown-row' ? `${e.machine}-${e.mode ?? 'pulldown'}` : e.machine)
+/** @param {{ machine: string, mode?: string | null }} a @param {{ machine: string, mode?: string | null }} b */
+export const sameExercise = (a, b) => exerciseKey(a) === exerciseKey(b)
 
 // The name shown for an exercise. The 2-in-1 station names the movement it is set up for.
 export const exerciseName = (machine, mode) =>
   machine === 'pulldown-row' ? (mode === 'row' ? 'Seated row (2-in-1)' : 'Lat pulldown (2-in-1)') : (machineById(machine)?.name ?? machine)
 
-/** @param {PlanEntry & { mode?: string }} p */
+/** @param {PlanEntry} p */
 const fromEntry = (p) => ({ ...p, name: exerciseName(p.machine, p.mode), sets: [] })
 
 // Plate to start on for a machine new to the plan.
@@ -93,14 +95,17 @@ export const startPlate = (machine) => machineById(machine)?.setupMinPlate ?? 5
 // Machine is taken (4a). Each returns a new plan; save it with savePlan.
 /** Do another machine instead, remembering the original so it can be undone. @param {PlanEntry[]} plan @param {number} i @param {string} machine */
 export function swapInPlan(plan, i, machine) {
-  const swappedFrom = plan[i].swappedFrom ?? { machine: plan[i].machine, plate: plan[i].plate }
-  return plan.map((p, j) => (j === i ? { ...p, machine, plate: startPlate(machine), swappedFrom } : p))
+  const { mode, ...entry } = plan[i]
+  const swappedFrom = entry.swappedFrom ?? { machine: entry.machine, plate: entry.plate, ...(mode && { mode }) }
+  return plan.map((p, j) => (j === i ? { ...entry, machine, plate: startPlate(machine), swappedFrom } : p))
 }
 
 /** @param {PlanEntry[]} plan @param {number} i */
 export function undoSwap(plan, i) {
   const { swappedFrom, ...entry } = plan[i]
-  return swappedFrom ? plan.map((p, j) => (j === i ? { ...entry, ...swappedFrom } : p)) : plan
+  if (!swappedFrom) return plan
+  delete entry.mode // it belongs to the machine swapped in
+  return plan.map((p, j) => (j === i ? { ...entry, ...swappedFrom } : p))
 }
 
 /** Move to the end of today's list. @param {PlanEntry[]} plan @param {number} i */
@@ -146,11 +151,6 @@ export const getSummaryWorkout = () => {
 export const currentExercise = () => {
   const w = load()
   return w.exercises[w.current]
-}
-
-export const nextExercise = () => {
-  const w = load()
-  return w.exercises[w.current + 1]
 }
 
 // When the running rest countdown ends (ms since 1970), 0 if none.
@@ -273,6 +273,7 @@ export function skipSet() {
 
 // Up next's machine is taken: do the exercise after it first, marked swapped for the summary (13).
 // Swapping straight back undoes it, so neither stays marked. Returns false when nothing is left to swap with.
+// The plan swaps too, or its order would put the workout back on the next plan change (setup makes one).
 export function swapUpNext() {
   const w = load()
   const i = w.current + 1
@@ -282,6 +283,13 @@ export function swapUpNext() {
   if (down.swapped) delete down.swapped
   else up.swapped = true
   write(WORKOUT, w)
+  const plan = getPlan()
+  const at = plan.findIndex((p) => sameExercise(p, up))
+  const to = plan.findIndex((p) => sameExercise(p, down))
+  if (at >= 0 && to >= 0) {
+    ;[plan[at], plan[to]] = [plan[to], plan[at]]
+    savePlan(plan)
+  }
   return true
 }
 
@@ -314,15 +322,15 @@ export function startOnMachine(machine, plate, mode = null) {
 /**
  * "Last time plate 7 (35 kg)" from history, or "Start at plate 5 (25 kg)" on a first go.
  * Shared by Today's plan (4) and Exercise done (12).
- * @param {string} machine @param {number} plannedPlate
+ * @param {PlanEntry} entry
  */
-export function plateLine(machine, plannedPlate) {
+export function plateLine(entry) {
   const last = getHistory()
     .flatMap((w) => w.exercises)
-    .findLast((ex) => ex.machine === machine)
+    .findLast((ex) => sameExercise(ex, entry))
     ?.sets.at(-1)?.plate
-  const plate = last ?? plannedPlate
-  return `${last ? 'Last time plate' : 'Start at plate'} ${plate} (${plateKg(machine, plate)} kg)`
+  const plate = last ?? entry.plate
+  return `${last ? 'Last time plate' : 'Start at plate'} ${plate} (${plateKg(entry.machine, plate)} kg)`
 }
 
 export function startNextExercise() {
@@ -369,6 +377,7 @@ export function finishWorkout() {
 // Move up a plate when every set hit its target and none felt Hard.
 export function suggestedPlate(ex) {
   const ready = ex.sets.length > 0 && ex.sets.every((s) => s.reps >= ex.targetReps && s.effort !== 'Hard')
-  const max = machineById(ex.machine)?.plates ?? Infinity
+  const machine = machineById(ex.machine)
+  const max = machine?.setupMaxPlate ?? machine?.plates ?? Infinity
   return ready ? Math.min(ex.plate + 1, max) : ex.plate
 }

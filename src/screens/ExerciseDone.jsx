@@ -59,7 +59,7 @@ export default function ExerciseDone() {
           <span className="meta">Up next</span>
           <h2 id="up-next-name">{next.name}</h2>
           <p className="meta">
-            {next.targetSets} sets · {plateLine(next.machine, next.plate)}
+            {next.targetSets} sets · {plateLine(next)}
           </p>
           <BigButton to="/scan" onClick={startNextExercise}>
             Scan next machine
