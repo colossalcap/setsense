@@ -20,6 +20,7 @@ import Logs from './screens/Logs.jsx'
 import Profile from './screens/Profile.jsx'
 import Help from './screens/Help.jsx'
 import { getSettings } from './data/settings.js'
+import { currentExercise } from './data/workout.js'
 import { getScrollTop, runViewTransition } from './navigation/transition.js'
 import './styles/transitions.css'
 
@@ -48,12 +49,16 @@ const routes = {
   '/help': [Help],
 }
 
+// These show or log the current exercise, so with every exercise removed they lead to Today's plan.
+const NEEDS_EXERCISE = new Set(['/set', '/rest', '/lock', '/is-this-you', '/edit-set', '/log-set', '/exercise-done'])
+
 // Hash routing (#/plan) works on any static host, no router library needed.
 // With no hash, first launch opens onboarding and later launches open Today's plan.
 const rootPath = () => (getSettings().onboarded ? '/plan' : '/')
 const currentPath = () => {
   const raw = location.hash.slice(1)
-  return raw && routes[raw] ? raw : rootPath()
+  if (NEEDS_EXERCISE.has(raw) && !currentExercise()) return '/plan'
+  return routes[raw] ? raw : rootPath()
 }
 
 function initialStack() {
@@ -103,10 +108,11 @@ export default function App() {
       if (prevPath && (direction === 'forward' || direction === 'sheet-open')) {
         scrollPositions.set(prevPath, getScrollTop())
       }
-      const scrollTop =
-        direction === 'back' || direction === 'sheet-close' ? (scrollPositions.get(nextPath) ?? 0) : 0
+      const goingBack = direction === 'back' || direction === 'sheet-close'
+      const scrollTop = goingBack ? (scrollPositions.get(nextPath) ?? 0) : 0
       stackRef.current = next
-      runViewTransition(direction, () => setStack(next), { scrollTop })
+      // Help scrolls itself, to the section for the screen it came from.
+      runViewTransition(direction, () => setStack(next), direction === 'sheet-open' ? {} : { scrollTop })
     }
 
     const onHash = () => {

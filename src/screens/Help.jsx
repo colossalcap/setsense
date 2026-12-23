@@ -3,7 +3,7 @@ import BigButton from '../components/BigButton.jsx'
 import CueGuide from '../components/CueGuide.jsx'
 import { StickFigure } from './HowCameraWorks.jsx'
 import { CUES } from '../tracking/cues.js'
-import { runViewTransition } from '../navigation/transition.js'
+import { runViewTransition, setScrollTop } from '../navigation/transition.js'
 
 // Screen 16. Opened from the "?" on any screen or from Profile, so Back and Close return to where you were.
 // The cue list comes from CUES, so it always matches the sounds the app really plays.
@@ -36,7 +36,9 @@ export default function Help({ back }) {
   const [showCard, setShowCard] = useState(false)
 
   useEffect(() => {
-    document.getElementById(SECTION_FOR[back])?.scrollIntoView()
+    const section = document.getElementById(SECTION_FOR[back])
+    if (section) section.scrollIntoView()
+    else setScrollTop(0)
   }, [back])
 
   useEffect(() => {
