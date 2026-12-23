@@ -12,42 +12,14 @@ const orderedMachines = [...MACHINES].sort((a, b) => {
   return (ai < 0 ? Infinity : ai) - (bi < 0 ? Infinity : bi)
 })
 
-function MachineIcon({ machine }) {
-  const photo = MACHINE_ART[machine.id]
-  if (photo) {
-    return (
-      <span className="machine-list-icon machine-list-photo" aria-hidden="true">
-        <img src={photo} alt="" />
-      </span>
-    )
-  }
-
-  let drawing
-  if (machine.group === 'Shoulders') {
-    drawing = <path d="M6 20V9c0-3 2-5 6-5s6 2 6 5v11M8 10h8" />
-  } else if (machine.group === 'Legs') {
-    drawing = <path d="M4 19h7v-6H7v6m4-4 4 3m0 0 5-8m-2 0h3" />
-  } else if (machine.id === 'chest-press' || machine.id === 'pec-fly') {
-    drawing = <path d="M4 19h7v-6H7v6m4-4h5m0-6v11m0-8h4" />
-  } else if (machine.id === 'seated-row') {
-    drawing = <path d="M4 19h7v-6H7v6m4-4h6l3-6m-3 0h3" />
-  } else {
-    drawing = <path d="M5 4h14M7 4v16m0-11h5v5m-2 0h6m-6 4h7" />
-  }
-
-  return (
-    <span className="machine-list-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">{drawing}</svg>
-    </span>
-  )
-}
-
 const listName = (machine) => machine.listName ?? machine.name
 
 function MachineRow({ machine }) {
   return (
     <a href="#/setup" onClick={() => chooseMachine(machine.id)}>
-      <MachineIcon machine={machine} />
+      <span className="machine-list-icon machine-list-photo" aria-hidden="true">
+        <img src={MACHINE_ART[machine.id]} alt="" />
+      </span>
       <span>
         <strong>{listName(machine)}</strong>
         <small>{machine.group}</small>

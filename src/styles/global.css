@@ -53,7 +53,6 @@ small {
 
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -65,6 +64,10 @@ body {
   -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
   scrollbar-width: none;
+  background:
+    radial-gradient(circle at 18% 14%, rgb(58 91 210 / 0.09), transparent 24rem),
+    radial-gradient(circle at 84% 82%, rgb(231 167 99 / 0.09), transparent 26rem),
+    #e9edf4;
 }
 
 body::-webkit-scrollbar {
@@ -72,7 +75,6 @@ body::-webkit-scrollbar {
 }
 
 h1 {
-  font-family: var(--font-display);
   font-size: 1.65rem;
   font-weight: 800;
   line-height: 1.08;
@@ -91,8 +93,6 @@ strong,
 .screen-kicker {
   color: var(--primary);
   font-size: 0.875rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -112,15 +112,10 @@ select:focus-visible {
 }
 
 .layout {
-  max-width: 27rem;
   min-height: 100dvh;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(circle at 102% 1%, rgb(250 205 150 / 0.16), transparent 15rem),
-    radial-gradient(circle at -8% 55%, rgb(29 78 216 / 0.05), transparent 14rem),
-    var(--bg);
   scrollbar-width: none;
 }
 
@@ -137,11 +132,7 @@ select:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  min-height: 4rem;
   padding: 0.625rem var(--gap);
-  background: rgb(251 248 243 / 0.9);
-  border-bottom: 0;
-  backdrop-filter: blur(12px);
 }
 
 .brand {
@@ -149,21 +140,15 @@ select:focus-visible {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-weight: 700;
-  letter-spacing: -0.015em;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  letter-spacing: -0.03em;
 }
 
 .brand::before {
   content: '';
-  width: 1.65rem;
-  height: 1.65rem;
   flex: none;
-  border-radius: 0.55rem;
-  background: linear-gradient(145deg, #4169ed, var(--primary));
-  box-shadow: inset 0 0 0 0.35rem rgb(255 255 255 / 0.16), 0 5px 12px rgb(29 78 216 / 0.2);
 }
 
 .top-actions {
@@ -178,13 +163,9 @@ select:focus-visible {
   min-height: 2.75rem; /* 44 to 48 px thumb targets (Mobile Interaction lecture) */
   padding: 0 0.75rem;
   border: 2px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-weight: 600;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
 }
 
 /* Finish workout? confirm: a card at the bottom of the screen, within thumb reach. */
@@ -193,14 +174,8 @@ select:focus-visible {
   max-width: 27rem;
   margin: auto auto 0;
   padding: 0;
-  border: 0;
   border-radius: var(--radius) var(--radius) 0 0;
-  background: var(--surface);
   color: var(--text);
-}
-
-.sheet::backdrop {
-  background: rgb(0 0 0 / 0.4);
 }
 
 .sheet-body {
@@ -231,7 +206,6 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #656b73;
   color: #fff;
 }
 
@@ -430,18 +404,10 @@ select:focus-visible {
   min-height: 2.75rem;
   padding: 0.25rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
   color: var(--text);
   white-space: nowrap;
   font: inherit;
   font-size: 0.875rem;
-}
-
-.machine-filters button.active {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: var(--on-primary);
 }
 
 .machine-list {
@@ -455,16 +421,11 @@ select:focus-visible {
 }
 
 .machine-list > a {
-  min-height: 4.15rem;
   display: grid;
   grid-template-columns: 2.25rem 1fr 1rem;
   align-items: center;
   gap: 0.65rem;
   padding: 0.5rem 0.65rem;
-  border: 1px solid rgb(201 206 214 / 0.82);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
   color: var(--text);
   text-decoration: none;
 }
@@ -480,22 +441,8 @@ select:focus-visible {
 }
 
 .machine-list-icon {
-  width: 2rem;
-  height: 2rem;
   display: grid;
   place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 0.35rem;
-}
-
-.machine-list-icon svg {
-  width: 1.45rem;
-  height: 1.45rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .machine-list-arrow {
@@ -554,7 +501,6 @@ select:focus-visible {
   padding: 0.35rem;
   border: 2px solid var(--border);
   border-radius: var(--radius);
-  background: var(--surface);
 }
 
 .setup-photo-stage {
@@ -611,7 +557,6 @@ select:focus-visible {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--text);
   color: #fff;
   font-size: 0.875rem;
   font-weight: 700;
@@ -624,7 +569,6 @@ select:focus-visible {
   gap: 0.5rem;
   padding: 0.6rem;
   border: 2px solid var(--border);
-  border-radius: var(--radius);
 }
 
 .setup-weight > div {
@@ -638,7 +582,6 @@ select:focus-visible {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--text);
   color: #fff;
   font-size: 0.875rem;
   font-weight: 700;
@@ -647,8 +590,6 @@ select:focus-visible {
 .setup-weight button {
   min-height: 3rem;
   border: 2px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--surface);
   color: var(--text);
   font: inherit;
   font-size: 1.25rem;
@@ -688,7 +629,6 @@ select:focus-visible {
 }
 
 .evaluation-header {
-  min-height: 3.5rem;
   display: grid;
   grid-template-columns: 1fr auto 2.5rem;
   align-items: center;
@@ -753,7 +693,6 @@ select:focus-visible {
   z-index: -1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: var(--bg);
 }
 
 .rest-timer strong {
@@ -774,8 +713,6 @@ select:focus-visible {
 .rest-controls button {
   min-height: 3rem;
   border: 2px solid var(--border);
-  border-radius: 0.55rem;
-  background: var(--surface);
   color: var(--text);
   font: inherit;
   font-weight: 600;
@@ -792,8 +729,6 @@ select:focus-visible {
   gap: 0.75rem;
   padding: 0.65rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
 }
 
 .rest-saved-card > div {
@@ -833,7 +768,6 @@ select:focus-visible {
   gap: 0.4rem;
   padding: 0.75rem;
   border: 2px solid #edb27b;
-  border-radius: var(--radius);
   background: var(--check-bg);
   font-size: 0.875rem;
 }
@@ -905,14 +839,6 @@ select:focus-visible {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.5rem 0 var(--gap);
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgb(246 248 255 / 0.58) 30%,
-    rgb(246 248 255 / 0.82) 100%
-  );
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   box-shadow: 0 -0.35rem 0.8rem -0.65rem rgb(20 24 31 / 0.12);
 }
 
@@ -943,13 +869,11 @@ select:focus-visible {
   margin: 0;
   padding: 0.55rem 0.9rem;
   border: 1px solid rgb(185 28 28 / 0.28);
-  border-radius: 999px;
   background: rgb(255 255 255 / 0.7);
   color: var(--danger);
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 5px 14px rgb(185 28 28 / 0.055);
 }
 
 .end-exercise:only-child {
@@ -960,18 +884,6 @@ select:focus-visible {
 .rest-undo {
   margin: 0;
   font-size: 0.875rem;
-}
-
-.text-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--primary);
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: underline;
-  cursor: pointer;
 }
 
 /* In-set messages (9): stopped moving, can't see you, paused. */
@@ -992,16 +904,11 @@ select:focus-visible {
 .log-exercise {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
   font-weight: 600;
 }
 
 .log-exercise select {
-  min-height: var(--tap);
   padding: 0 0.75rem;
-  border: 2px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
   font: inherit;
 }
 
@@ -1024,25 +931,15 @@ select:focus-visible {
 }
 
 .edit-stepper-card {
-  min-height: 5.25rem;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
 }
 
 .edit-stepper-card > div:first-child {
   display: flex;
   flex-direction: column;
-}
-
-.edit-stepper-card output {
-  font-size: 1.35rem;
-  font-weight: 700;
 }
 
 .edit-stepper-card small {
@@ -1051,12 +948,9 @@ select:focus-visible {
 
 .edit-stepper-buttons {
   display: flex;
-  gap: 0.5rem;
 }
 
 .edit-stepper-buttons .big-button {
-  width: 2.75rem;
-  min-height: 2.75rem;
   padding: 0;
   font-size: 1.25rem;
 }
@@ -1064,7 +958,6 @@ select:focus-visible {
 .edit-effort {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.4rem;
   margin: 0;
   padding: 0;
   border: 0;
@@ -1077,19 +970,10 @@ select:focus-visible {
 }
 
 .edit-effort label {
-  min-height: 2.75rem;
   display: grid;
   place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 0.55rem;
-  background: var(--surface);
   font-size: 0.875rem;
   font-weight: 600;
-}
-
-.edit-effort label.active {
-  border-color: var(--primary);
-  background: var(--good-bg);
 }
 
 .edit-effort input {
@@ -1116,14 +1000,10 @@ select:focus-visible {
   place-items: center;
   border-radius: 999px;
   border: 2px solid var(--border);
-  background: var(--surface);
   color: var(--text);
   font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 5px 16px rgb(20 24 31 / 0.09);
-  background: rgb(255 254 250 / 0.9);
-  border-color: rgb(20 24 31 / 0.14);
 }
 
 .screen {
@@ -1132,11 +1012,6 @@ select:focus-visible {
   flex-direction: column;
   gap: 1rem;
   padding: 0.35rem 1.25rem 1.75rem;
-}
-
-.screen > h1:first-child {
-  margin-top: 0.375rem;
-  margin-bottom: 0.25rem;
 }
 
 .screen-no {
@@ -1153,8 +1028,6 @@ select:focus-visible {
   padding: 0.625rem 1rem;
   border-radius: 999px;
   font: inherit;
-  font-weight: 700;
-  letter-spacing: -0.01em;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -1178,7 +1051,6 @@ select:focus-visible {
 
 h2 {
   font-size: var(--text-base);
-  letter-spacing: -0.01em;
   margin: var(--gap) 0 0;
 }
 
@@ -1232,22 +1104,13 @@ h2 {
   align-items: center;
   gap: 0.75rem;
   padding: 0.625rem var(--gap);
-  background: var(--surface);
   border: 2px solid var(--border);
   border-radius: var(--radius);
-  font-weight: 600;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .choice:active {
   transform: scale(0.995);
-}
-
-.choice:has(input:checked) {
-  border-color: var(--primary);
-  background: var(--good-bg);
 }
 
 .choice input {
@@ -1267,7 +1130,6 @@ h2 {
   place-items: center;
   gap: 0.25rem;
   padding: var(--gap);
-  background: var(--surface);
   border: 2px dashed var(--border);
   border-radius: var(--radius);
   color: var(--muted);
@@ -1366,27 +1228,12 @@ h2 {
   cursor: not-allowed;
 }
 
-.rep-count {
-  font-size: var(--text-rep);
-  font-weight: 800;
-  line-height: 1;
-  text-align: center;
-  margin: var(--gap) 0;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
 .status-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   padding: 0.375rem 0.875rem;
   border-radius: 999px;
-  font-weight: 600;
 }
 
 .status-chip.good {
@@ -1407,10 +1254,7 @@ h2 {
   margin-top: auto;
   height: calc(var(--bar-h) + env(safe-area-inset-bottom));
   display: flex;
-  background: rgb(255 254 250 / 0.96);
   border-top: 1px solid rgb(201 206 214 / 0.75);
-  box-shadow: 0 -8px 24px rgb(20 24 31 / 0.05);
-  backdrop-filter: blur(14px);
   padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -1445,8 +1289,6 @@ h2 {
 
 .bottom-bar a[aria-current='page'] {
   color: var(--primary);
-  box-shadow: inset 0 3px 0 var(--primary);
-  background: linear-gradient(to bottom, rgb(29 78 216 / 0.06), transparent 55%);
 }
 
 .meta {
@@ -1498,10 +1340,8 @@ h2 {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.875rem var(--gap);
-  background: rgb(255 255 255 / 0.94);
   border: 1px solid rgb(21 31 48 / 0.085);
   border-radius: 1.25rem;
-  box-shadow: var(--premium-shadow-soft);
 }
 
 @media (hover: hover) {
@@ -1593,7 +1433,6 @@ h2 {
   margin: 0;
   color: #fff;
   font-size: 1.75rem;
-  letter-spacing: -0.05em;
 }
 
 .workout-detail-title p,
@@ -1639,18 +1478,7 @@ h2 {
   background: rgb(255 255 255 / 0.12);
   color: #fff;
   font-size: 0.875rem;
-  font-weight: 700;
   backdrop-filter: blur(8px);
-}
-
-.route-welcome .screen > h1,
-.route-camera .screen > h1,
-.route-audio .screen > h1,
-.route-replay .screen > h1,
-.route-help .screen > h1 {
-  margin-bottom: 0;
-  font-size: 1.75rem;
-  letter-spacing: -0.05em;
 }
 
 .route-welcome .screen,
@@ -1703,21 +1531,6 @@ h2 {
     linear-gradient(165deg, #eef4ff 0%, #fbfcff 44%, #f0efff 100%);
 }
 
-.layout::before {
-  opacity: 0.28;
-  background-image:
-    radial-gradient(circle, rgb(41 73 167 / 0.12) 0 0.5px, transparent 0.65px),
-    linear-gradient(118deg, transparent 36%, rgb(255 255 255 / 0.72) 49%, transparent 62%);
-  background-size: 12px 12px, 100% 100%;
-}
-
-.screen::after {
-  width: 12rem;
-  height: 12rem;
-  background: radial-gradient(circle, rgb(78 108 224 / 0.105), transparent 69%);
-}
-
-
 /* Premium type system: one hierarchy across every SetSense screen. */
 h2,
 .plan-heading h2,
@@ -1737,11 +1550,6 @@ select,
 button,
 a {
   font-family: var(--font-body);
-}
-
-.brand {
-  font-weight: 780;
-  letter-spacing: -0.03em;
 }
 
 .screen-kicker,
@@ -1771,7 +1579,6 @@ small,
   letter-spacing: -0.018em;
 }
 
-.plan-info > strong,
 .session-row strong,
 .summary-exercise-name strong,
 .done-heading h1,
@@ -1781,11 +1588,9 @@ small,
   letter-spacing: -0.032em;
 }
 
-.metric-number,
 .summary-tiles strong,
 .premium-metric strong,
 .tile strong,
-.rep-count,
 .rest-timer strong,
 .edit-stepper-card output,
 .next-time strong {
@@ -1886,12 +1691,6 @@ small,
 }
 
 /* Ambient studio layer: depth without sacrificing gym-floor readability. */
-body {
-  background:
-    radial-gradient(circle at 18% 14%, rgb(58 91 210 / 0.09), transparent 24rem),
-    radial-gradient(circle at 84% 82%, rgb(231 167 99 / 0.09), transparent 26rem),
-    #e9edf4;
-}
 
 /* Decorative glows (.screen::after) poke past the edge. clip, not hidden: hidden makes a scroll
    container, which breaks the sticky rest row and bottom bar. */
@@ -1939,11 +1738,6 @@ body {
   pointer-events: none;
 }
 
-.top-bar {
-  background: rgb(255 253 249 / 0.78);
-  backdrop-filter: blur(20px) saturate(1.25);
-}
-
 .card,
 .setting-row,
 .choice,
@@ -1965,16 +1759,8 @@ body {
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.screen > h1:first-child {
-  font-size: 1.65rem;
-  letter-spacing: -0.045em;
-}
-
 .context-strip {
-  margin-inline: -1.25rem;
-  padding: 0.75rem 1.25rem;
   border-block: 1px solid rgb(25 35 52 / 0.055);
-  background: linear-gradient(90deg, rgb(235 241 255 / 0.86), rgb(255 255 255 / 0.44));
   color: #26334d;
   backdrop-filter: blur(12px);
 }
@@ -1990,7 +1776,6 @@ body {
 .machine-list > a {
   position: relative;
   overflow: hidden;
-  min-height: 4.45rem;
   border: 0;
   border-radius: 1.2rem;
   background: var(--glass);
@@ -2040,19 +1825,7 @@ body {
   font-weight: 800;
 }
 
-.screen:has(.setting-row) > h1:first-child {
-  margin: 0 -0.2rem 1.15rem;
-  padding: 0.9rem 1rem 1rem;
-  border-radius: 1.35rem;
-  background: linear-gradient(135deg, #172554, #315ae6);
-  color: #fff;
-  box-shadow: 0 16px 34px rgb(29 78 216 / 0.19);
-}
-
 .machine-list-icon {
-  border: 0;
-  border-radius: 0.7rem;
-  background: #eef2ff;
   color: var(--primary);
 }
 
@@ -2125,24 +1898,7 @@ body {
   background: linear-gradient(90deg, #edf2ff, rgb(255 255 255 / 0.72));
 }
 
-.setting-row {
-  min-height: 3.7rem;
-  margin-bottom: 0.65rem;
-  padding-inline: 0.95rem;
-  border: 0;
-  border-radius: 1.15rem;
-}
-
-.setting-value {
-  color: #747c8a;
-  font-size: 0.875rem;
-}
-
 .setting-options {
-  border: 0;
-  border-radius: 1.2rem;
-  background: rgb(255 255 255 / 0.68);
-  box-shadow: var(--premium-shadow-soft);
   backdrop-filter: blur(12px);
 }
 
@@ -2159,7 +1915,6 @@ body {
 }
 
 .bottom-bar {
-  background: rgb(255 255 255 / 0.82);
   backdrop-filter: blur(22px) saturate(1.25);
 }
 
@@ -2336,27 +2091,11 @@ body {
   font-size: 0.875rem;
 }
 
-.section-label {
-  margin-top: 0.9rem;
-  color: #8b92a0;
-  font-size: 0.875rem;
-  letter-spacing: 0.13em;
-}
-
-.session-list {
-  gap: 0.7rem;
-}
-
 .card.session {
   border: 0;
   border-radius: 1.2rem;
   background: var(--surface-raised);
   box-shadow: var(--premium-shadow-soft);
-}
-
-.session-row {
-  min-height: 4.6rem;
-  padding: 0.9rem 1rem;
 }
 
 .session-row strong {
@@ -2465,8 +2204,6 @@ body {
   width: 3rem;
   min-height: 3rem;
   border: 0;
-  background: var(--surface-soft);
-  box-shadow: none;
 }
 
 .edit-effort {
@@ -2482,13 +2219,10 @@ body {
 .edit-effort label {
   min-height: 3.1rem;
   border: 0;
-  background: var(--surface-raised);
-  box-shadow: var(--premium-shadow-soft);
 }
 
 .edit-effort label.active {
   color: var(--primary);
-  box-shadow: inset 0 0 0 1.5px var(--primary), 0 8px 20px rgb(21 128 61 / 0.08);
 }
 
 .edit-set-actions {
@@ -2534,12 +2268,6 @@ body {
   background: var(--primary);
 }
 
-.set-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
 /* Logs (14): one card per workout. */
 .session-list {
   display: flex;
@@ -2548,30 +2276,6 @@ body {
   list-style: none;
   margin: 0.5rem 0 0;
   padding: 0;
-}
-
-.set-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  text-align: center;
-  color: var(--muted);
-}
-
-.stats strong {
-  display: block;
-  font-size: var(--text-lg);
-  color: var(--text);
 }
 
 /* Name-plate scan (5): live camera with a dashed box over the part that gets read. */
@@ -2606,19 +2310,6 @@ body {
 }
 
 /* Edit a set (11): − value + steppers. */
-.stepper {
-  display: grid;
-  grid-template-columns: var(--tap) 1fr var(--tap);
-  align-items: center;
-  text-align: center;
-  font-size: var(--text-lg);
-  font-weight: 700;
-}
-
-.stepper .big-button {
-  font-size: var(--text-lg);
-  padding: 0;
-}
 
 /* Outlined, for a secondary destructive button (Edit set). Profile's confirm uses the filled .big-button.danger. */
 .big-button.secondary.danger {
@@ -2867,9 +2558,7 @@ body {
   width: 2.75rem;
   height: 2.75rem;
   margin-top: -0.375rem;
-  border-radius: 50%;
   border: 2px solid var(--border);
-  background: var(--surface);
   color: var(--text);
   font: inherit;
   cursor: pointer;
@@ -2979,22 +2668,6 @@ body {
   gap: 0.8rem;
 }
 
-.route-welcome .screen > h1:first-child,
-.route-camera .screen > h1:first-child,
-.route-audio .screen > h1:first-child {
-  margin: 0.45rem 0 0;
-  max-width: 19rem;
-  font-size: 1.85rem;
-  line-height: 1.04;
-}
-
-.route-welcome .screen > .meta,
-.route-camera .screen > .meta,
-.route-audio .screen > .meta {
-  max-width: 21rem;
-  line-height: 1.55;
-}
-
 .route-welcome .choice,
 .route-audio .choice {
   min-height: 3.55rem;
@@ -3006,10 +2679,6 @@ body {
 .route-camera .camera-frame,
 .route-audio .cue-row {
   border-radius: 1.35rem;
-}
-
-.route-scan .screen > h1:first-child {
-  margin-bottom: -0.15rem;
 }
 
 .route-scan .viewfinder {
@@ -3073,16 +2742,6 @@ body {
   align-items: stretch;
   gap: 0.75rem;
   padding-top: 0.65rem;
-}
-
-.route-set .screen > .meta:first-child {
-  align-self: center;
-  padding: 0.38rem 0.75rem;
-  border: 1px solid rgb(29 78 216 / 0.09);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.7);
-  box-shadow: 0 5px 16px rgb(24 31 46 / 0.055);
-  font-size: 0.875rem;
 }
 
 .route-set .rep-counter {
@@ -3188,8 +2847,7 @@ body {
   border-radius: 1rem;
 }
 
-.route-replay .replay-controls .big-button,
-.route-rest .rest-controls .big-button {
+.route-replay .replay-controls .big-button {
   border-radius: 1rem;
 }
 
