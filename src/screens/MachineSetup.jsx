@@ -62,7 +62,7 @@ export default function MachineSetup({ back = '/pick' }) {
   // The 2-in-1 station is listed as "Lat pulldown / Seated row (2-in-1)" on screen 6. With nothing
   // planned it opens in row mode, the way the station is left set up; the card's switch changes it.
   const isStation = machine?.id === 'pulldown-row'
-  const [mode, setMode] = useState(() => (isStation && pickedMode) || plannedExercise?.mode || 'row')
+  const [mode, setMode] = useState(() => pickedMode ?? (plannedExercise ? (plannedExercise.mode ?? 'pulldown') : 'row'))
   // Last time on this machine. On the 2-in-1 each movement keeps its own last weight (issue 22).
   const past = getHistory().toReversed().flatMap((entry) => entry.exercises)
   const lastFor = (m) => past.find((ex) => ex.machine === machine?.id && (!isStation || (ex.mode ?? 'pulldown') === m))?.sets?.at(-1)
