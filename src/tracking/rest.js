@@ -3,17 +3,17 @@ import { useEffect, useRef, useState } from 'react'
 import { restEndsAt } from '../data/workout.js'
 import { CUES } from './cues.js'
 
-const secondsLeft = () => Math.max(0, Math.ceil((restEndsAt() - Date.now()) / 1000))
 export const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
-// Seconds of rest left, for screens that show the countdown (10, 10b, 10c).
+// Seconds of rest left, for screens that show the countdown (10, 10b, 10c). Keeps re-rendering after
+// the rest is over, so the lock screen's clock and Rest's Undo time limit stay current too.
 export function useRestLeft() {
-  const [left, setLeft] = useState(secondsLeft)
+  const [now, setNow] = useState(Date.now)
   useEffect(() => {
-    const id = setInterval(() => setLeft(secondsLeft()), 250)
+    const id = setInterval(() => setNow(Date.now()), 250)
     return () => clearInterval(id)
   }, [])
-  return left
+  return Math.max(0, Math.ceil((restEndsAt() - now) / 1000))
 }
 
 // The rest-over beep, run once by Layout so it plays whichever screen is open: Rest, the replay,

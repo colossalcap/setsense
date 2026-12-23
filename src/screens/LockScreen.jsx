@@ -11,7 +11,7 @@ const dayOfWeek = new Intl.DateTimeFormat('en-SG', { weekday: 'long', day: 'nume
 // without unlocking the phone, and the end beep still plays.
 export default function LockScreen() {
   const ex = currentExercise()
-  const left = useRestLeft() // re-renders every second, which keeps the clock current too
+  const left = useRestLeft() // re-renders four times a second, which keeps the clock current too
   useWakeLock()
   const now = new Date()
   const allDone = ex.sets.length >= ex.targetSets

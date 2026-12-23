@@ -23,7 +23,7 @@ export default function Rest() {
   const replayInfo = set?.replay ? explain(set.replay, moveOf(ex)) : null
   const resting = left > 0
 
-  const deleted = undoableDelete() // Rest re-renders each second with the countdown, so Undo times out
+  const deleted = undoableDelete() // Rest keeps re-rendering with the countdown, so Undo times out
   const undo = () => {
     undoDelete()
     setEx(currentExercise())
