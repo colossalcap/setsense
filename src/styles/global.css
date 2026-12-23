@@ -27,14 +27,10 @@
   --bar-h: 4.55rem; /* bottom bar height; .rest-actions sits just above it */
   --shadow-sm: 0 1px 2px rgb(20 24 31 / 0.06), 0 3px 10px rgb(20 24 31 / 0.04);
   --shadow-md: 0 8px 24px rgb(20 24 31 / 0.1);
-  --focus-ring: 0 0 0 3px rgb(29 78 216 / 0.18);
   --surface-raised: #ffffff;
   --surface-soft: #f4f6fa;
   --ink-soft: #6d7480;
-  --premium-shadow: 0 14px 38px rgb(24 31 46 / 0.09);
   --premium-shadow-soft: 0 6px 20px rgb(24 31 46 / 0.065);
-  --ambient-blue: rgb(61 98 235 / 0.095);
-  --ambient-warm: rgb(244 179 111 / 0.09);
   --glass: rgb(255 255 255 / 0.78);
   --font-display: Inter, 'Segoe UI Variable Display', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
   --font-body: Inter, 'Segoe UI Variable Text', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
@@ -826,10 +822,6 @@ select:focus-visible {
 
 /* Next set and the ways out of rest stay pinned above the bottom bar while the page scrolls.
    Rest scrolls with the page (not inside itself), so the sticky row follows the viewport. */
-.rest-screen {
-  overflow-y: visible;
-}
-/* Next set and the ways out of rest stay pinned at the bottom . */
 .rest-actions {
   position: sticky;
   bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); /* just above the bottom bar */
@@ -1690,8 +1682,6 @@ small,
   }
 }
 
-/* Ambient studio layer: depth without sacrificing gym-floor readability. */
-
 /* Decorative glows (.screen::after) poke past the edge. clip, not hidden: hidden makes a scroll
    container, which breaks the sticky rest row and bottom bar. */
 .layout {
@@ -2309,8 +2299,6 @@ small,
   border-radius: var(--radius);
 }
 
-/* Edit a set (11): − value + steppers. */
-
 /* Outlined, for a secondary destructive button (Edit set). Profile's confirm uses the filled .big-button.danger. */
 .big-button.secondary.danger {
   background: var(--surface);
@@ -2318,7 +2306,6 @@ small,
   border-color: var(--danger);
 }
 
-/* Rest glance view (10b): dark, like a lock screen, readable from the machine seat. */
 /* On a laptop, show the app in a phone-sized frame so it looks like it will on a phone. */
 @media (min-width: 600px) {
   /* Scale the whole frame (all sizes are rem) so a full 390x844 phone fits the window height. */
