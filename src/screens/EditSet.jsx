@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import BigButton from '../components/BigButton.jsx'
 import { machineById, plateKg } from '../data/machines.js'
-import { deleteSet, exerciseKey, getWorkout, goToExercise, isDone, moveOnIfDone, saveSet, skipRest, skipSet, updateSet, workoutDone } from '../data/workout.js'
-
-const EFFORTS = ['Easy', 'About right', 'Hard']
+import { EFFORTS, deleteSet, exerciseKey, getWorkout, goToExercise, isDone, moveOnIfDone, saveSet, skipRest, skipSet, updateSet, workoutDone } from '../data/workout.js'
 
 // A new set starts on the plate of the last set logged today on that exercise, else the planned plate.
 /** @param {{ sets: { plate: number }[], plate: number }} x */

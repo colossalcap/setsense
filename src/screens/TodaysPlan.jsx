@@ -19,6 +19,8 @@ import {
   undoSwap,
   workoutDone,
 } from '../data/workout.js'
+import { prefersReducedMotion } from '../navigation/transition.js'
+import { useAppBack } from '../navigation/useAppBack.js'
 import '../styles/plan.css'
 
 /** @typedef {import('../data/workout.js').PlanEntry} PlanEntry */
@@ -72,8 +74,6 @@ export default function TodaysPlan({ covered = false }) {
     /**
      * @type {{
      *   pointerId: number,
-     *   key: string,
-     *   rowEl: HTMLElement,
      *   startX: number,
      *   startY: number,
      *   lastY: number,
@@ -93,15 +93,7 @@ export default function TodaysPlan({ covered = false }) {
   // Plates and kg come from the gym's machine list (machines.js); other gyms scan the machine first.
   const hasMachines = GYMS.find((g) => g.id === gym)?.hasMachines
 
-  useEffect(() => {
-    if (!adding || covered) return
-    const onBack = (e) => {
-      e.preventDefault()
-      setAdding(false)
-    }
-    window.addEventListener('setsense:back', onBack)
-    return () => window.removeEventListener('setsense:back', onBack)
-  }, [adding, covered])
+  useAppBack(adding && !covered, () => setAdding(false))
 
   /** @param {PlanEntry[]} next */
   const update = (next) => {
@@ -188,8 +180,7 @@ export default function TodaysPlan({ covered = false }) {
         active.rowEl.style.setProperty('--drag-y', `${newDragY}px`)
       }
 
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (!reduced) {
+      if (!prefersReducedMotion()) {
         for (const child of listEl.children) {
           const el = /** @type {HTMLElement} */ (child)
           if (active && el === active.rowEl) continue
@@ -218,7 +209,7 @@ export default function TodaysPlan({ covered = false }) {
     const drop = dropSettleRef.current
     if (!drop) return
     dropSettleRef.current = null
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (prefersReducedMotion()) return
     const { rowEl, fromY } = drop
     rowEl.style.transition = 'none'
     rowEl.style.transform = `translate3d(0, ${fromY - 4}px, 0) scale(1.03)`
@@ -463,10 +454,9 @@ export default function TodaysPlan({ covered = false }) {
                   }
                   beginDrag(pointerId, key, currentIndex, rowEl, latestHold.lastY)
                 }, HOLD_TO_DRAG_MS)
-                holdRef.current = { pointerId, key, rowEl, startX, startY, lastY: startY, timerId }
+                holdRef.current = { pointerId, startX, startY, lastY: startY, timerId }
               }}
               onClick={(e) => {
-                if (suppressClickRef.current) return
                 const target = /** @type {HTMLElement} */ (e.target)
                 if (target.closest('button, a')) return
                 openExercise(entry)

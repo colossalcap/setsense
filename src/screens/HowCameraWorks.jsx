@@ -14,7 +14,7 @@ export function StickFigure() {
   )
 }
 
-// ponytail: the UI prototype opens no real camera, "Allow camera" is only a saved choice.
+// The UI prototype opens no real camera, "Allow camera" is only a saved choice.
 // Real pose tracking would ask for permission here.
 export default function HowCameraWorks() {
   const [allowed, setAllowed] = useState(() => getSettings().camera === 'allowed')

@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import BigButton from '../components/BigButton.jsx'
 import { byWeek, headlineProgress, totals } from '../data/logs.js'
 import { getHistory } from '../data/workout.js'
 import { getScrollTop, runViewTransition } from '../navigation/transition.js'
+import { useAppBack } from '../navigation/useAppBack.js'
 import { WorkoutReport } from './WorkoutSummary.jsx'
 
 /** @typedef {import('../data/logs.js').Workout} Workout */
@@ -71,15 +72,7 @@ export default function Logs({ covered = false }) {
     runViewTransition('back', () => setOpen(null), { scrollTop: listScrollRef.current })
   }
 
-  useEffect(() => {
-    if (!open || covered) return
-    const onBack = (e) => {
-      e.preventDefault()
-      runViewTransition('back', () => setOpen(null), { scrollTop: listScrollRef.current })
-    }
-    window.addEventListener('setsense:back', onBack)
-    return () => window.removeEventListener('setsense:back', onBack)
-  }, [open, covered])
+  useAppBack(open !== null && !covered, closeSession)
 
   if (open) {
     const minutes = Math.round((open.finished - open.started) / 60000)

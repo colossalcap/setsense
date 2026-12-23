@@ -1,6 +1,6 @@
 // Side-on stick figure on a machine, posed from one joint angle (degrees, 180 = straight).
 // Used by the stick-figure replay (10a): the rep to check in orange, a good rep faint behind it.
-// ponytail: drawn from a single joint angle; once #6 keeps real pose points, draw those instead.
+// Drawn from a single joint angle; once #6 keeps real pose points, draw those instead.
 
 const rad = (d) => (d * Math.PI) / 180
 const dir = (deg) => ({ x: Math.cos(rad(deg)), y: Math.sin(rad(deg)) }) // SVG y points down

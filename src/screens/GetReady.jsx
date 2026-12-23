@@ -29,7 +29,7 @@ function StickFigure({ inView }) {
 export default function GetReady() {
   const settings = getSettings()
   const simulated = useInView()
-  // ponytail: simulated view, tapping it flips in and out of view for testing.
+  // Simulated view: tapping it flips in and out of view for testing.
   const [override, setOverride] = useState(/** @type {boolean | null} */ (null))
   const inView = override ?? simulated
 

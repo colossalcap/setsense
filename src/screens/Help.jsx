@@ -4,6 +4,7 @@ import CueGuide from '../components/CueGuide.jsx'
 import { StickFigure } from './HowCameraWorks.jsx'
 import { CUES } from '../tracking/cues.js'
 import { runViewTransition, setScrollTop } from '../navigation/transition.js'
+import { useAppBack } from '../navigation/useAppBack.js'
 
 // Screen 16. Opened from the "?" on any screen or from Profile, so Back and Close return to where you were.
 // The cue list comes from CUES, so it always matches the sounds the app really plays.
@@ -41,15 +42,8 @@ export default function Help({ back }) {
     else setScrollTop(0)
   }, [back])
 
-  useEffect(() => {
-    if (!showCard) return
-    const onBack = (e) => {
-      e.preventDefault()
-      runViewTransition('back', () => setShowCard(false))
-    }
-    window.addEventListener('setsense:back', onBack)
-    return () => window.removeEventListener('setsense:back', onBack)
-  }, [showCard])
+  const closeCard = () => runViewTransition('back', () => setShowCard(false))
+  useAppBack(showCard, closeCard)
 
   // Full screen and large, to hold up for people nearby.
   if (showCard) {
@@ -61,7 +55,7 @@ export default function Help({ back }) {
           <span>You</span>
         </div>
         <p>Nothing is filmed or saved, and other people are not tracked.</p>
-        <BigButton onClick={() => runViewTransition('back', () => setShowCard(false))}>Done</BigButton>
+        <BigButton onClick={closeCard}>Done</BigButton>
       </div>
     )
   }

@@ -1,6 +1,6 @@
 // Counts reps from one joint angle per frame (degrees, e.g. the knee on a leg press).
 // A rep starts when the angle leaves the top and ends when it comes back to the top
-// after passing the bottom. ponytail: fixed thresholds per joint, tune on real lifts.
+// after passing the bottom. Fixed thresholds per joint, tune on real lifts.
 export function createRepCounter({ top = 160, bottom = 125 } = {}) {
   let phase = 'top'
   let start = null

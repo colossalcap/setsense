@@ -6,6 +6,9 @@ const PLAN = 'setsense.plan'
 const WORKOUT = 'setsense.workout'
 const HISTORY = 'setsense.history'
 
+// The answers to "How did that set feel?" on Rest (10) and Edit a set (11).
+export const EFFORTS = ['Easy', 'About right', 'Hard']
+
 // Plan entry: { machine (id in machines.js), plate, targetReps, targetSets, restSec? }.
 // restSec is optional; without it the rest uses Default rest from Profile (15).
 // Seed plan for a first visit; finishing a workout moves plates up where the suggestion says so.

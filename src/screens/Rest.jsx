@@ -3,13 +3,11 @@ import BigButton from '../components/BigButton.jsx'
 import ReplayFigure from '../components/ReplayFigure.jsx'
 import { plateKg } from '../data/machines.js'
 import { getSettings } from '../data/settings.js'
-import { adjustRest, currentExercise, justUpdated, skipRest, undoDelete, undoableDelete, updateSet } from '../data/workout.js'
+import { EFFORTS, adjustRest, currentExercise, justUpdated, skipRest, undoDelete, undoableDelete, updateSet } from '../data/workout.js'
 import { FLAG_LABEL, explain, moveOf } from '../tracking/replay.js'
 import { unlockAudio } from '../tracking/cues.js'
 import { clock, useRestLeft } from '../tracking/rest.js'
 import { useWakeLock } from '../tracking/wakeLock.js'
-
-const EFFORTS = ['Easy', 'About right', 'Hard']
 
 export default function Rest() {
   const [ex, setEx] = useState(currentExercise)
@@ -121,7 +119,7 @@ export default function Rest() {
         </p>
       ) : set && <p className="meta">No form flags in this set.</p>}
 
-      {/* ponytail: simulated. The real app goes to 10b when the phone is left alone and to 10c
+      {/* Simulated. The real app goes to 10b when the phone is left alone and to 10c
           when the camera sees someone moving; these buttons trigger them for testing. */}
       {resting && (
         <div className="prototype-row">

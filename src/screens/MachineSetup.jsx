@@ -55,10 +55,10 @@ export default function MachineSetup({ back = '/pick' }) {
   // On the 2-in-1 the row and the pulldown are separate exercises, so look them up by movement.
   // The exercise up next wins, so reopening setup shows the movement you were on.
   const onMachine = workout.exercises.filter((exercise) => exercise.machine === machine?.id)
-  const plannedExercise =
-    (pickedMode && onMachine.find((exercise) => (exercise.mode ?? 'pulldown') === pickedMode)) ||
-    (onMachine.includes(current) ? current : onMachine[0])
   const plannedFor = (m) => onMachine.find((exercise) => (exercise.mode ?? 'pulldown') === m)
+  const plannedExercise =
+    (pickedMode && plannedFor(pickedMode)) ||
+    (onMachine.includes(current) ? current : onMachine[0])
   // The 2-in-1 station is listed as "Lat pulldown / Seated row (2-in-1)" on screen 6. With nothing
   // planned it opens in row mode, the way the station is left set up; the card's switch changes it.
   const isStation = machine?.id === 'pulldown-row'
@@ -80,10 +80,9 @@ export default function MachineSetup({ back = '/pick' }) {
   }
   const [plate, setPlate] = useState(() => startFor(mode))
   const [startPlateNo, setStartPlateNo] = useState(plate) // what Undo goes back to
-  const changePlate = (p) => setPlate(clamp(p))
   const switchMode = (m) => {
     setMode(m)
-    const p = isStation ? startFor(m) : plate
+    const p = startFor(m)
     setPlate(p)
     setStartPlateNo(p)
   }
@@ -127,8 +126,8 @@ export default function MachineSetup({ back = '/pick' }) {
           <strong>Plate {plate} · {plateKg(machine?.id, plate)} kg</strong>
           {lastPlate ? <small>Last time plate {lastPlate}{lastEffort ? `, rated ${lastEffort}` : ''}</small> : plannedExercise && <small>Planned plate {plannedExercise.plate}</small>}
         </div>
-        <button onClick={() => changePlate(plate - 1)} disabled={plate <= minPlate} aria-label="Decrease plate">−</button>
-        <button onClick={() => changePlate(plate + 1)} disabled={plate >= maxPlate} aria-label="Increase plate">+</button>
+        <button onClick={() => setPlate(plate - 1)} disabled={plate <= minPlate} aria-label="Decrease plate">−</button>
+        <button onClick={() => setPlate(plate + 1)} disabled={plate >= maxPlate} aria-label="Increase plate">+</button>
       </div>
 
       {/* Issue 20: say what changed and offer Undo, instead of saving silently. */}

@@ -18,12 +18,12 @@ export default function DuringSet({ covered = false }) {
   const [ex] = useState(currentExercise)
   const [reps, setReps] = useState([]) // { ms, range, flag }
   const [paused, setPaused] = useState(false)
-  // In view when they leave Get ready (8). ponytail: simulated, the link below flips it for testing.
+  // In view when they leave Get ready (8). Simulated: the link below flips it for testing.
   const [inView, setInView] = useState(true)
   const [keptGoing, setKeptGoing] = useState(false) // "Keep going" cancelled the auto end
   const [ending, setEnding] = useState(STOP_SECONDS)
   useWakeLock() // the phone sits on the machine, untouched, for the whole set
-  // ponytail: simulated reps never stop, so reaching the target stands in for "stopped moving".
+  // Simulated reps never stop, so reaching the target stands in for "stopped moving".
   const stopped = reps.length >= ex.targetReps && !keptGoing && !paused && inView && !covered
   const counting = inView && !paused && !stopped && !covered
   const counter = useRef(createRepCounter())

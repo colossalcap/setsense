@@ -4,12 +4,12 @@ import RepBadge from '../components/RepBadge.jsx'
 import ReplayFigure from '../components/ReplayFigure.jsx'
 import StatusChip from '../components/StatusChip.jsx'
 import { currentExercise } from '../data/workout.js'
+import { prefersReducedMotion } from '../navigation/transition.js'
 import { FLAG_LABEL, angleAt, deepestAt, explain, latestReplay, moveOf } from '../tracking/replay.js'
 import '../styles/replay.css'
 
 const HOLD_MS = 900 // pause on the last pose before the replay loops
 
-const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const secs = (ms) => `${(ms / 1000).toFixed(1)} s`
 
 // Replay clock in ms. Loops every `loopMs`. Stopped, it stays where it was.
@@ -61,7 +61,6 @@ export default function FormReplay() {
         </div>
       )}
       <StatusChip status="good">No video recorded</StatusChip>
-      {/* ponytail: once Lennon's rest countdown is in, say here that it keeps running while you watch. */}
       <BigButton to="/rest">Got it, back to rest</BigButton>
     </>
   )
@@ -70,7 +69,7 @@ export default function FormReplay() {
 function Replay({ replay, moveKey }) {
   const { worst, good, others, stepMs } = replay
   const loopMs = Math.max(worst.ms, good?.ms ?? 0) + HOLD_MS
-  const [playing, setPlaying] = useState(() => !reducedMotion())
+  const [playing, setPlaying] = useState(() => !prefersReducedMotion())
   const [slow, setSlow] = useState(false)
   // With reduced motion, start on the deepest point of the rep to check instead of moving.
   const t = useReplayClock(loopMs, playing, slow ? 0.5 : 1, deepestAt(worst, stepMs))

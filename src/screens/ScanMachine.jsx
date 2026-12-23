@@ -4,11 +4,12 @@ import StatusChip from '../components/StatusChip.jsx'
 import { chooseMachine, machineById } from '../data/machines.js'
 import { currentExercise } from '../data/workout.js'
 import { runViewTransition } from '../navigation/transition.js'
+import { useAppBack } from '../navigation/useAppBack.js'
 
 // After this long without a match, say so and make the list the main button.
 const FALLBACK_MS = 5000
 
-// ponytail: simulated scan, no camera or text reading. It always fails after 5 s, so the error
+// Simulated scan, no camera or text reading. It always fails after 5 s, so the error
 // state can be tried; tapping the view stands in for a good scan.
 export default function ScanMachine({ covered = false }) {
   const [found, setFound] = useState(null)
@@ -21,23 +22,6 @@ export default function ScanMachine({ covered = false }) {
     return () => clearTimeout(timer)
   }, [found])
 
-  useEffect(() => {
-    if (!found || covered) return
-    const onBack = (e) => {
-      e.preventDefault()
-      runViewTransition(
-        'back',
-        () => {
-          setFound(null)
-          setFailed(false)
-        },
-        { scrollTop: 0 },
-      )
-    }
-    window.addEventListener('setsense:back', onBack)
-    return () => window.removeEventListener('setsense:back', onBack)
-  }, [found, covered])
-
   const scanAgain = () => {
     runViewTransition(
       'back',
@@ -48,6 +32,7 @@ export default function ScanMachine({ covered = false }) {
       { scrollTop: 0 },
     )
   }
+  useAppBack(Boolean(found) && !covered, scanAgain)
 
   if (found) {
     return (

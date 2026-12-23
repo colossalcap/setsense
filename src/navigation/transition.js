@@ -3,28 +3,27 @@ import { flushSync } from 'react-dom'
 let activeId = 0
 let fallbackTimer = null
 
-const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function getScrollTop() {
+// On a laptop the phone frame (.layout) scrolls; on a phone the page does. Null when the page does.
+function scrollingFrame() {
   const layout = document.querySelector('.layout')
-  if (layout && layout.scrollHeight > layout.clientHeight && getComputedStyle(layout).overflowY !== 'visible') {
-    return layout.scrollTop
-  }
-  return window.scrollY
+  const scrolls = layout && layout.scrollHeight > layout.clientHeight && getComputedStyle(layout).overflowY !== 'visible'
+  return scrolls ? layout : null
 }
 
+export const getScrollTop = () => scrollingFrame()?.scrollTop ?? window.scrollY
+
 export function setScrollTop(y) {
-  const layout = document.querySelector('.layout')
-  if (layout && layout.scrollHeight > layout.clientHeight && getComputedStyle(layout).overflowY !== 'visible') {
-    layout.scrollTop = y
-  }
+  const frame = scrollingFrame()
+  if (frame) frame.scrollTop = y
   window.scrollTo(0, y)
 }
 
 /**
  * Run a DOM state update inside an iOS-inspired View Transition (with a GPU-accelerated
  * CSS fallback when View Transitions are unavailable).
- * @param {'forward' | 'back' | 'tab' | 'sheet-open' | 'sheet-close' | 'none'} direction
+ * @param {'forward' | 'back' | 'tab' | 'sheet-open' | 'sheet-close'} direction
  * @param {() => void} update
  * @param {{ scrollTop?: number }} [options]
  */
@@ -34,7 +33,7 @@ export function runViewTransition(direction, update, options = {}) {
     if (options.scrollTop !== undefined) setScrollTop(options.scrollTop)
   }
 
-  if (direction === 'none' || prefersReducedMotion()) {
+  if (prefersReducedMotion()) {
     apply()
     return
   }

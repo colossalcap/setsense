@@ -1,7 +1,7 @@
 // Stick-figure replay (10a). While a set runs, keep the last few seconds of joint angles so each
 // counted rep can carry its own movement. When the set ends, keep only two reps for the replay:
 // the rep that was furthest off, and a good rep to show dashed behind it. No video is involved,
-// only the angles. ponytail: one joint angle per frame for now; #6 can pass real pose angles in.
+// only the angles. One joint angle per frame for now; #6 can pass real pose angles in.
 import { baselineOf } from './repCounter.js'
 
 export const STEP_MS = 40 // one stored angle every 40 ms (25 per second) keeps a rep under 100 numbers

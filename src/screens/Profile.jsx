@@ -1,17 +1,16 @@
-import { useEffect, useState } from 'react'
-import { CUES } from '../tracking/cues.js'
+import { useState } from 'react'
 import { CUE_OUTPUTS, GYMS, deleteAllData, getSettings, saveSettings } from '../data/settings.js'
+import { useAppBack } from '../navigation/useAppBack.js'
+import { CUES } from '../tracking/cues.js'
+import { clock } from '../tracking/rest.js'
 
 /** @typedef {import('../data/settings.js').Settings} Settings */
 
 // Screen 15. Each row shows its current value; tapping it opens the options right below,
 // so changing a setting never leaves this screen.
 
-/** @param {number} sec */
-const formatRest = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`
-
 const GYM_OPTIONS = GYMS.map((g) => /** @type {[string, string]} */ ([g.id, g.name]))
-const REST = [60, 90, 120, 180].map((s) => /** @type {[number, string]} */ ([s, formatRest(s)]))
+const REST = [60, 90, 120, 180].map((s) => /** @type {[number, string]} */ ([s, clock(s)]))
 /** @type {[Settings['cueVolume'], string][]} */
 const VOLUMES = [
   ['low', 'Low'],
@@ -31,15 +30,7 @@ export default function Profile({ covered = false }) {
   const [open, setOpen] = useState(/** @type {string | null} */ (null))
   const [confirmDelete, setConfirmDelete] = useState(false)
 
-  useEffect(() => {
-    if (!confirmDelete || covered) return
-    const onBack = (e) => {
-      e.preventDefault()
-      setConfirmDelete(false)
-    }
-    window.addEventListener('setsense:back', onBack)
-    return () => window.removeEventListener('setsense:back', onBack)
-  }, [confirmDelete, covered])
+  useAppBack(confirmDelete && !covered, () => setConfirmDelete(false))
 
   /** @param {Partial<Settings>} patch */
   const update = (patch) => setSettings(saveSettings(patch))
@@ -59,7 +50,7 @@ export default function Profile({ covered = false }) {
         <p>Personalise your gym, rest, cues and privacy.</p>
         <div className="profile-hero-chips" aria-label="Current training setup">
           <span>{GYMS.find((g) => g.id === settings.gym)?.short ?? 'Gym not set'}</span>
-          <span>{formatRest(settings.restSec)} rest</span>
+          <span>{clock(settings.restSec)} rest</span>
         </div>
       </header>
 
@@ -70,7 +61,7 @@ export default function Profile({ covered = false }) {
         <SettingRow label="Change gym" value={GYMS.find((g) => g.id === settings.gym)?.short ?? 'Not set'} {...row('gym')}>
           <Options label="My gym" options={GYM_OPTIONS} value={settings.gym} onChange={(gym) => pick({ gym })} />
         </SettingRow>
-        <SettingRow label="Default rest" value={formatRest(settings.restSec)} {...row('rest')}>
+        <SettingRow label="Default rest" value={clock(settings.restSec)} {...row('rest')}>
           <Options
             label="Default rest"
             row
