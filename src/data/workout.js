@@ -159,11 +159,11 @@ export const currentExercise = () => {
 // When the running rest countdown ends (ms since 1970), 0 if none.
 export const restEndsAt = () => load().restEndsAt
 
-// Change an active rest by whole seconds. A negative adjustment never moves the end before now.
+// Change the rest by whole seconds, counting from now when it is already over. It never ends before now.
 export function adjustRest(seconds) {
   edit((_, w) => {
-    if (!w.restEndsAt) return
-    w.restEndsAt = Math.max(Date.now(), w.restEndsAt + seconds * 1000)
+    const now = Date.now()
+    w.restEndsAt = Math.max(now, Math.max(now, w.restEndsAt) + seconds * 1000)
   })
 }
 
@@ -177,7 +177,7 @@ export function skipRest() {
 // baseline: { ms, range } of the first set, kept so later sets are compared against it.
 // Saving a set starts the rest countdown (10).
 export function saveSet(set, baseline) {
-  if (!(set.reps >= 1)) return // a set needs at least one rep (issue 28)
+  if (!(set.reps >= 1)) return // a set needs at least one rep
   edit((ex, w) => {
     ex.baseline ??= baseline
     ex.sets.push(set)
@@ -208,7 +208,7 @@ export function updateSet(i, patch) {
   })
 }
 
-// "Set 1 updated" on Rest after Save changes on Edit a set (issue 20). Kept in memory only:
+// "Set 1 updated" on Rest after Save changes on Edit a set. Kept in memory only:
 // it is a passing confirmation, not data.
 let lastUpdated = null
 /** The set just changed on Edit a set, for a few seconds after saving. @returns {number | null} */
@@ -223,6 +223,7 @@ const UNDO_MS = 15000
 export function deleteSet(i) {
   edit((ex, w) => {
     const [set] = ex.sets.splice(i, 1)
+    if (!set) return // already deleted: keep the set Undo would bring back
     // Owner by machine and movement, not position: Today's plan can reorder exercises meanwhile.
     w.deleted = { owner: { machine: ex.machine, mode: ex.mode ?? null }, i, set, baseline: ex.baseline, until: Date.now() + UNDO_MS }
     if (!ex.sets.length) delete ex.baseline
@@ -274,19 +275,28 @@ export function skipSet() {
   moveOnIfDone()
 }
 
+/**
+ * The next exercise in the list after position `from` that still has sets left, -1 if there is none.
+ * Exercises can be done out of order, so the one right after may already be finished.
+ * @param {Workout} w @param {number} [from]
+ */
+export const nextUnfinished = (w, from = w.current) => w.exercises.findIndex((ex, i) => i > from && !isDone(ex))
+
 // Up next's machine is taken: do the exercise after it first, marked swapped for the summary (13).
 // Swapping straight back undoes it, so neither stays marked. Returns false when nothing is left to swap with.
 // The plan swaps too, or its order would put the workout back on the next plan change (setup makes one).
 export function swapUpNext() {
   const w = load()
-  const i = w.current + 1
-  if (!w.exercises[i + 1]) return false
-  ;[w.exercises[i], w.exercises[i + 1]] = [w.exercises[i + 1], w.exercises[i]]
-  const [up, down] = [w.exercises[i], w.exercises[i + 1]]
+  const i = nextUnfinished(w)
+  const j = i < 0 ? -1 : nextUnfinished(w, i)
+  if (j < 0) return false
+  const [down, up] = [w.exercises[i], w.exercises[j]]
+  w.exercises[i] = up
+  w.exercises[j] = down
   if (down.swapped) delete down.swapped
   else up.swapped = true
   write(WORKOUT, w)
-  const plan = getPlan()
+  const plan = [...getPlan()] // a copy: with nothing saved yet, getPlan returns the default plan itself
   const at = plan.findIndex((p) => sameExercise(p, up))
   const to = plan.findIndex((p) => sameExercise(p, down))
   if (at >= 0 && to >= 0) {
@@ -338,7 +348,8 @@ export function plateLine(entry) {
 
 export function startNextExercise() {
   edit((_, w) => {
-    w.current = Math.min(w.current + 1, w.exercises.length - 1)
+    const next = nextUnfinished(w)
+    if (next >= 0) w.current = next
     w.restEndsAt = 0
   })
 }

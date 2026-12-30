@@ -2,7 +2,7 @@ import { useState } from 'react'
 import BigButton from '../components/BigButton.jsx'
 import FinishWorkout from '../components/FinishWorkout.jsx'
 import { plateKg } from '../data/machines.js'
-import { getWorkout, plateLine, startNextExercise, suggestedPlate, swapUpNext } from '../data/workout.js'
+import { getWorkout, nextUnfinished, plateLine, startNextExercise, suggestedPlate, swapUpNext } from '../data/workout.js'
 import '../styles/exercise-done.css'
 
 // Screen 12. The exercise just finished, its sets, the plate to try next time, and what's up next.
@@ -10,11 +10,12 @@ import '../styles/exercise-done.css'
 export default function ExerciseDone() {
   const [workout, setWorkout] = useState(getWorkout)
   const ex = workout.exercises[workout.current]
-  const next = workout.exercises[workout.current + 1]
+  const nextIndex = nextUnfinished(workout)
+  const next = workout.exercises[nextIndex]
   const plate = suggestedPlate(ex)
 
   // Machine taken: do the exercise after it first. Only offered when there is one.
-  const canSwap = Boolean(workout.exercises[workout.current + 2])
+  const canSwap = Boolean(next) && nextUnfinished(workout, nextIndex) >= 0
   const swap = () => {
     swapUpNext()
     setWorkout(getWorkout())

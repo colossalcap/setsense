@@ -5,16 +5,22 @@ import { CUES } from './cues.js'
 
 export const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
-// Seconds of rest left, for screens that show the countdown (10, 10b, 10c). Keeps re-rendering after
-// the rest is over, so the lock screen's clock and Rest's Undo time limit stay current too.
-export function useRestLeft() {
+// The current time, four times a second. It keeps going after the rest is over, so the lock
+// screen's clock and Rest's Undo time limit stay current too.
+export function useNow() {
   const [now, setNow] = useState(Date.now)
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 250)
     return () => clearInterval(id)
   }, [])
-  return Math.max(0, Math.ceil((restEndsAt() - now) / 1000))
+  return now
 }
+
+/** Seconds of rest left at `now`. @param {number} now */
+export const restLeft = (now) => Math.max(0, Math.ceil((restEndsAt() - now) / 1000))
+
+// Seconds of rest left, for screens that show the countdown (10, 10c).
+export const useRestLeft = () => restLeft(useNow())
 
 // The rest-over beep, run once by Layout so it plays whichever screen is open: Rest, the replay,
 // Edit a set, Help or Today's plan. It beeps once per rest, and only for a rest it saw running,

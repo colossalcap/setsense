@@ -60,7 +60,7 @@ export default function Rest() {
       {set ? (
         <section className="rest-saved-card">
           <div>
-            {/* Issue 20: after Save changes on Edit a set, say it was updated. */}
+            {/* After Save changes on Edit a set, say it was updated. */}
             <strong role="status">✓ Set {i + 1} {justUpdated() === i ? 'updated' : 'saved'}</strong>
             <small>{set.reps} reps · Plate {set.plate} / {plateKg(ex.machine, set.plate)} kg</small>
           </div>
@@ -124,7 +124,8 @@ export default function Rest() {
       {resting && (
         <div className="prototype-row">
           <a className="prototype-control" href="#/lock">Test lock screen</a>
-          <a className="prototype-control" href="#/is-this-you">Test walk-past</a>
+          {/* "Is this you?" asks about the next set, so it needs one to be left. */}
+          {!allDone && <a className="prototype-control" href="#/is-this-you">Test walk-past</a>}
         </div>
       )}
 

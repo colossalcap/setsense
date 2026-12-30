@@ -2,13 +2,18 @@
   "name": "setsense",
   "private": true,
   "version": "0.0.0",
+  "description": "Phone app prototype that helps people who train alone at the gym set up machines, count reps and time rest",
   "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
+    "dev:phone": "vite --host --mode phone",
     "build": "vite build",
-    "lint": "oxlint",
     "preview": "vite preview",
-    "dev:phone": "vite --host --mode phone"
+    "test": "node --test",
+    "lint": "oxlint --deny-warnings"
   },
   "dependencies": {
     "react": "^19.3.1",

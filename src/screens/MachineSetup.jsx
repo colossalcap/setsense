@@ -63,7 +63,7 @@ export default function MachineSetup({ back = '/pick' }) {
   // planned it opens in row mode, the way the station is left set up; the card's switch changes it.
   const isStation = machine?.id === 'pulldown-row'
   const [mode, setMode] = useState(() => pickedMode ?? (plannedExercise ? (plannedExercise.mode ?? 'pulldown') : 'row'))
-  // Last time on this machine. On the 2-in-1 each movement keeps its own last weight (issue 22).
+  // Last time on this machine. On the 2-in-1 each movement keeps its own last weight.
   const past = getHistory().toReversed().flatMap((entry) => entry.exercises)
   const lastFor = (m) => past.find((ex) => ex.machine === machine?.id && (!isStation || (ex.mode ?? 'pulldown') === m))?.sets?.at(-1)
   const previousSet = lastFor(mode)
@@ -130,7 +130,7 @@ export default function MachineSetup({ back = '/pick' }) {
         <button onClick={() => setPlate(plate + 1)} disabled={plate >= maxPlate} aria-label="Increase plate">+</button>
       </div>
 
-      {/* Issue 20: say what changed and offer Undo, instead of saving silently. */}
+      {/* Say what changed and offer Undo, instead of saving silently. */}
       <p className="setup-changed" role="status">
         {plate !== startPlateNo && (
           <>

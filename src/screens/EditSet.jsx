@@ -125,7 +125,7 @@ export default function EditSet({ back = '/rest', isNew = false }) {
       <Stepper label="Reps" value={reps} min={1} max={99} onChange={setReps} />
       <Stepper label="Weight" value={plate} displayValue={`Plate ${plate}`} min={minPlate} max={maxPlate} onChange={setPlate}>
         <small>{plateKg(ex.machine, plate)} kg</small>
-        {/* Issue 28: say why − or + stopped working. */}
+        {/* Say why − or + stopped working. */}
         {(plate <= minPlate || plate >= maxPlate) && <small>{plate <= minPlate ? 'This is the lightest plate on this stack.' : 'This is the heaviest plate on this stack.'}</small>}
       </Stepper>
 

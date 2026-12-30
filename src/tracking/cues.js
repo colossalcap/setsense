@@ -1,6 +1,6 @@
 import { getSettings } from '../data/settings.js'
 
-// Audio cues. One place for what each cue sounds like, so Help (#15) can list and play them.
+// Audio cues. One place for what each cue sounds like, so Help (16) can list and play them.
 let ctx
 
 // Cue volume set on Profile (15): beep gain and speech volume for each level.

@@ -1,4 +1,4 @@
-// App settings, kept on this phone. Onboarding (1 to 3) fills them in, Profile (#18) changes them.
+// App settings, kept on this phone. Onboarding (1 to 3) fills them in, Profile (15) changes them.
 // Only SIT Punggol has a machine list (machines.js); at other gyms people scan or log by hand.
 const KEY = 'setsense.settings'
 

@@ -30,7 +30,7 @@ export default function DuringSet({ covered = false }) {
   const elapsed = useRef(0)
   const recorder = useRef(createRepRecorder()) // recent angles, so the replay (10a) can redraw a rep
 
-  // Feed the rep counter one angle per frame. #6 swaps simulatedKneeAngle for real pose.
+  // Feed the rep counter one angle per frame. Real pose tracking would replace simulatedKneeAngle.
   useEffect(() => {
     if (!counting) return
     let last = performance.now()
@@ -64,7 +64,11 @@ export default function DuringSet({ covered = false }) {
     if (lastRep) cueAfterRep(lastRep.flag, ex.targetReps - reps.length)?.play()
   }, [lastRep]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // The auto end and a tap on End set can land together: save the set only once.
+  const saved = useRef(false)
   const endSet = () => {
+    if (saved.current) return
+    saved.current = true
     const cleanReps = reps.filter((r) => !r.flag)
     const refBaseline = ex.baseline ?? (cleanReps.length ? baselineOf(cleanReps.slice(0, 2)) : undefined)
     saveSet(
@@ -163,7 +167,7 @@ export default function DuringSet({ covered = false }) {
             End set
           </BigButton>
         ) : (
-          // Nothing counted yet: there is no set to save, so offer a way back instead (issue 28).
+          // Nothing counted yet: there is no set to save, so offer a way back instead.
           <BigButton to="/ready" variant="secondary">
             Cancel set
           </BigButton>

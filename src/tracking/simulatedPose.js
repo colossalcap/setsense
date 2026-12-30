@@ -1,4 +1,4 @@
-// Stand-in pose until MediaPipe (#6) supplies the real thing.
+// Stand-in pose until real tracking, such as MediaPipe, supplies the real thing.
 import { useEffect, useState } from 'react'
 
 // Knee angle: reps 1-2 are clean baseline reps, reps 3-4 are short-range reps (triggering the

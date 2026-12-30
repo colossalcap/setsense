@@ -1,6 +1,6 @@
 import { currentExercise } from '../data/workout.js'
 import { getSettings } from '../data/settings.js'
-import { clock, useRestLeft } from '../tracking/rest.js'
+import { clock, restLeft, useNow } from '../tracking/rest.js'
 import { useWakeLock } from '../tracking/wakeLock.js'
 
 const timeOfDay = new Intl.DateTimeFormat('en-SG', { hour: 'numeric', minute: '2-digit' })
@@ -11,9 +11,9 @@ const dayOfWeek = new Intl.DateTimeFormat('en-SG', { weekday: 'long', day: 'nume
 // without unlocking the phone, and the end beep still plays.
 export default function LockScreen() {
   const ex = currentExercise()
-  const left = useRestLeft() // re-renders four times a second, which keeps the clock current too
+  const now = useNow()
+  const left = restLeft(now)
   useWakeLock()
-  const now = new Date()
   const allDone = ex.sets.length >= ex.targetSets
   const restTotal = ex.restSec ?? getSettings().restSec
   const progress = Math.min(100, Math.max(0, (left / restTotal) * 100))

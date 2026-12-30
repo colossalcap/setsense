@@ -2,7 +2,7 @@ import StatusChip from './StatusChip.jsx'
 import { FLAG_LABEL } from '../tracking/replay.js'
 import '../styles/replay.css'
 
-// Names a flagged rep. Report issue 13: "!" is kept for form problems only, so a short-range rep
+// Names a flagged rep. "!" is kept for form problems only, so a short-range rep
 // gets the orange "!" chip, while a rep that slowed down (effort) is a plain word badge.
 export default function RepBadge({ n, flag }) {
   if (!flag) return <StatusChip status="good">{`Rep ${n}: Good form`}</StatusChip>
