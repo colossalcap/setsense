@@ -1,0 +1,150 @@
+/* Lock screen (10b): full screen, drawn like the phone's own lock screen with a rest card. */
+.screen:has(.lock-screen) {
+  padding: 0;
+}
+
+.screen:has(.lock-screen)::after {
+  display: none;
+}
+
+.lock-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
+  color: #fff;
+  text-align: center;
+}
+
+/* Phone wallpaper, shared by the lock screen (10b) and behind "Is this you?" (10c). */
+.lock-screen,
+.is-this-you-screen {
+  background:
+    radial-gradient(circle at 20% 15%, rgb(99 129 243 / 0.55), transparent 55%),
+    radial-gradient(circle at 85% 75%, rgb(15 118 110 / 0.45), transparent 55%),
+    linear-gradient(170deg, #0f1a3a, #141b2b 60%, #0b0f19);
+}
+
+.lock-clock p {
+  margin: 0.5rem 0 0;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.lock-clock strong {
+  display: block;
+  font-size: 5.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lock-padlock {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.lock-activity {
+  position: relative;
+  overflow: hidden;
+  padding: 0.9rem 1rem 1.1rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(20px);
+  text-align: left;
+}
+
+.lock-activity-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.lock-activity-head span:last-child {
+  margin-left: auto;
+}
+
+.lock-app-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.4rem;
+  background: linear-gradient(145deg, #6381f3, #2148d8 72%);
+}
+
+.lock-activity-body {
+  margin-top: 0.5rem;
+}
+
+.lock-activity-body p {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+.lock-activity-body > p {
+  margin-top: 0.4rem;
+}
+
+.lock-activity-body strong {
+  font-size: 3rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Time left as a bar along the bottom edge of the card. */
+.lock-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--rest-left);
+  height: 0.3rem;
+  background: #5eead4;
+}
+
+.lock-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.lock-actions p {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+.lock-button {
+  min-height: var(--tap);
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  backdrop-filter: blur(16px);
+}
+
+.lock-button.primary {
+  background: #fff;
+  color: #14181f;
+}
+
+/* 44px tap height for the small text links (Not this machine?, Edit, Cancel). */
+.setup-machine-name a,
+.rest-saved-card a,
+.edit-set-header > a:first-child {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}

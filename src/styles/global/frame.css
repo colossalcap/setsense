@@ -1,0 +1,37 @@
+/* On a laptop, show the app in a phone-sized frame so it looks like it will on a phone. */
+@media (min-width: 600px) {
+  /* Scale the whole frame (all sizes are rem) so a full 390x844 phone fits the window height. */
+  html {
+    font-size: min(16px, (100vh - 48px) / 52.75);
+  }
+
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #dfe3ea;
+  }
+
+  .layout {
+    width: 24.375rem; /* 390px */
+    height: 52.75rem; /* 844px */
+    min-height: 0;
+    overflow-y: auto;
+    background-color: var(--app-canvas);
+    background-image: url('/setsense-background.webp');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 2.25rem;
+    box-shadow: 0 0 0 10px #14181f, 0 28px 70px rgb(20 24 31 / 0.28);
+  }
+
+  /* Bottom sheets open above the page, outside the frame, so line them up with the phone's
+     bottom edge: as wide as the frame, and the frame's rounded corners at the bottom. */
+  .sheet {
+    width: 24.375rem;
+    max-width: none;
+    margin-bottom: calc((100vh - 52.75rem) / 2);
+    border-radius: var(--radius) var(--radius) 2.25rem 2.25rem;
+  }
+}

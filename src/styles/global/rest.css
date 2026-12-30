@@ -1,0 +1,378 @@
+/* Screens 10 and 11. The shared phone frame is unchanged. */
+.layout:has(.edit-set-screen) > .top-bar {
+  display: none;
+}
+
+/* These grow with their content and scroll with the page (not inside themselves), so the
+   tabs stay at the bottom and nothing ends up behind the pinned buttons. */
+.layout:has(.rest-screen, .edit-set-screen) > .screen {
+  padding: 0;
+}
+
+.rest-screen,
+.edit-set-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0 var(--gap) var(--gap);
+}
+
+.evaluation-header {
+  display: grid;
+  grid-template-columns: 1fr auto 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.evaluation-header a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.evaluation-help {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  color: var(--text) !important;
+  text-decoration: none;
+}
+
+.rest-overview {
+  display: grid;
+  grid-template-columns: 8.75rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rest-overview > div:last-child {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.rest-overview p {
+  font-size: 0.875rem;
+}
+
+/* Large enough to read from the machine seat, like the rep count (lecturer feedback on A3). */
+.rest-timer {
+  position: relative;
+  width: 8.5rem;
+  height: 8.5rem;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--rest) var(--rest-progress), var(--border) 0);
+  text-align: center;
+  isolation: isolate;
+}
+
+.rest-timer::before {
+  content: '';
+  position: absolute;
+  width: 7.1rem;
+  height: 7.1rem;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.rest-timer strong {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.rest-timer small {
+  color: var(--muted);
+}
+
+.rest-controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.45rem;
+}
+
+.rest-controls button {
+  min-height: 3rem;
+  border: 2px solid var(--border);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+}
+
+.rest-controls button:disabled {
+  opacity: 0.45;
+}
+
+.rest-saved-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+}
+
+.rest-saved-card > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.rest-saved-card small {
+  color: var(--muted);
+}
+
+.rest-saved-card a,
+.rest-replay-card a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.rest-screen .choices.row {
+  gap: 0.4rem;
+}
+
+.rest-screen .choices.row .choice {
+  min-height: 3rem;
+  justify-content: center;
+  padding: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.rest-screen .choices.row input {
+  position: absolute;
+  opacity: 0;
+}
+
+.rest-replay-card {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  border: 2px solid #edb27b;
+  background: var(--check-bg);
+  font-size: 0.875rem;
+}
+
+.rest-replay-card p,
+.rest-replay-card small {
+  margin: 0;
+}
+
+.rest-replay-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid #edb27b;
+  border-radius: 0.55rem;
+  background: var(--surface);
+}
+
+.rest-replay-preview .replay-figure {
+  width: 100%;
+  height: 5.4rem;
+}
+
+.rest-replay-preview a {
+  padding: 0.35rem;
+  border-top: 1px solid #edb27b;
+  color: var(--text);
+  font-size: 0.875rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.rest-replay-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.rest-replay-copy > strong {
+  color: #7c2d12;
+  font-size: 0.875rem;
+}
+
+.rest-replay-copy small {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.rest-held-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Next set and the ways out of rest stay pinned above the bottom bar while the page scrolls.
+   Rest scrolls with the page (not inside itself), so the sticky row follows the viewport. */
+.rest-actions {
+  position: sticky;
+  bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); /* just above the bottom bar */
+  z-index: 1;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0 var(--gap);
+  box-shadow: 0 -0.35rem 0.8rem -0.65rem rgb(20 24 31 / 0.12);
+}
+
+.rest-end-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.rest-end-row > .big-button,
+.rest-end-row > .end-exercise {
+  width: 0;
+  min-height: 2.75rem;
+  flex: 1 1 0;
+  box-sizing: border-box;
+  padding: 0.55rem 0.9rem;
+  line-height: 1;
+}
+
+/* Small, red and away from Next set: ending an exercise early is rarely what a tap meant. */
+.end-exercise {
+  min-height: 2.75rem;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgb(185 28 28 / 0.28);
+  background: rgb(255 255 255 / 0.7);
+  color: var(--danger);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.end-exercise:only-child {
+  max-width: 11rem;
+  margin-inline: auto;
+}
+
+.rest-undo {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* In-set messages (9): stopped moving, can't see you, paused. */
+.set-note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem var(--gap);
+  background: var(--check-bg);
+  border: 2px dashed var(--check);
+  border-radius: var(--radius);
+}
+
+.set-note p {
+  margin: 0;
+}
+
+.log-exercise {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+}
+
+.log-exercise select {
+  padding: 0 0.75rem;
+  font: inherit;
+}
+
+.edit-set-actions .danger {
+  margin-top: 2.5rem;
+}
+
+.edit-set-header {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.edit-set-header > strong {
+  text-align: center;
+}
+
+.edit-set-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.edit-stepper-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.edit-stepper-card > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-stepper-card small {
+  color: var(--muted);
+}
+
+.edit-stepper-buttons {
+  display: flex;
+}
+
+.edit-stepper-buttons .big-button {
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.edit-effort {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.edit-effort legend {
+  grid-column: 1 / -1;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.edit-effort label {
+  display: grid;
+  place-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.edit-effort input {
+  position: absolute;
+  opacity: 0;
+}
+
+.edit-set-actions {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: auto;
+}
+
+.edit-set-actions small {
+  color: var(--muted);
+  text-align: center;
+}

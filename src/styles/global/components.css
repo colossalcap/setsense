@@ -1,0 +1,367 @@
+.help-button {
+  flex: none;
+  height: 2.75rem;
+  padding: 0 0.625rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.35rem 1.25rem 1.75rem;
+}
+
+.screen-no {
+  margin: 0;
+  color: var(--muted);
+}
+
+.big-button {
+  min-height: var(--tap);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1rem;
+  border-radius: 999px;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.big-button:not(:disabled):active {
+  transform: translateY(1px) scale(0.995);
+  box-shadow: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+h2 {
+  font-size: var(--text-base);
+  margin: var(--gap) 0 0;
+}
+
+/* Onboarding: Back link and "Step n of 3". */
+.step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.5rem;
+  color: var(--muted);
+}
+
+.step-header a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Radio options as big tappable rows. The chosen one gets a blue border and fill, plus the dot. */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.choices.row {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.choices.row legend {
+  width: 100%;
+}
+
+.choices.row .choice {
+  flex: 1;
+}
+
+.choice {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem var(--gap);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.choice:active {
+  transform: scale(0.995);
+}
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.choice .meta {
+  margin-left: auto;
+  font-weight: 400;
+}
+
+.camera-frame {
+  display: grid;
+  place-items: center;
+  gap: 0.25rem;
+  padding: var(--gap);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.camera-frame.live {
+  border: 2px solid var(--good);
+}
+
+.camera-frame.live svg {
+  animation: figure-sway 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes figure-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-frame.live svg {
+    animation: none;
+  }
+}
+
+.help-card.no-video {
+  background: var(--good-bg);
+}
+
+.no-video-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: var(--gap);
+  font-size: var(--text-lg);
+  text-align: center;
+}
+
+.camera-frame svg {
+  width: 4rem;
+  height: 5rem;
+  color: var(--text);
+}
+
+.promise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.card.cue-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cue-row .big-button {
+  width: auto;
+  flex: none;
+}
+
+.big-button.primary {
+  background: linear-gradient(135deg, #315ae6, var(--primary));
+  color: var(--on-primary);
+  border: 2px solid var(--primary);
+  box-shadow: 0 10px 24px rgb(29 78 216 / 0.24), inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+
+.big-button.secondary {
+  background: linear-gradient(180deg, #fffefa, #faf8f4);
+  color: var(--text);
+  border: 1px solid rgb(20 24 31 / 0.13);
+  box-shadow: 0 7px 18px rgb(20 24 31 / 0.08), inset 0 1px 0 #fff;
+}
+
+.button-icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(20 24 31 / 0.06);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.big-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+}
+
+.status-chip.good {
+  color: var(--good);
+  background: var(--good-bg);
+}
+
+.status-chip.check {
+  color: var(--check-text);
+  background: var(--check-bg);
+}
+
+.bottom-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  flex: none; /* never squashed by a long page */
+  margin-top: auto;
+  height: calc(var(--bar-h) + env(safe-area-inset-bottom));
+  display: flex;
+  border-top: 1px solid rgb(201 206 214 / 0.75);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-bar a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.bottom-bar svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bottom-bar a span {
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.bottom-bar a[aria-current='page'] {
+  color: var(--primary);
+}
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+}
+
+.cue {
+  min-height: 2.5rem;
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.speed {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+}
+
+.speed-bar {
+  flex: 1;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.speed-bar > div {
+  height: 100%;
+  background: var(--good);
+  transition: width 0.3s;
+}
+
+/* Slow reps: orange with a dashed outline, so it is not colour alone. */
+.speed-bar.check {
+  outline: 2px dashed var(--check);
+  outline-offset: 2px;
+}
+
+.speed-bar.check > div {
+  background: var(--check);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem var(--gap);
+  border: 1px solid rgb(21 31 48 / 0.085);
+  border-radius: 1.25rem;
+}
+
+@media (hover: hover) {
+  .big-button:not(:disabled):hover,
+  .finish-link:hover,
+  .help-button:hover,
+  .taken-link:hover,
+  .sheet-option:hover {
+    filter: brightness(0.985);
+    box-shadow: var(--shadow-md);
+  }
+
+  .choice:hover,
+  .plan-row:hover {
+    border-color: rgb(29 78 216 / 0.45);
+  }
+}

@@ -1,0 +1,112 @@
+/* Help (16) */
+.help-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  margin: 0 calc(-1 * var(--gap));
+  border-bottom: 1px solid var(--border);
+}
+
+.help-header h1 {
+  margin: 0;
+}
+
+.back-link {
+  position: absolute;
+  left: var(--gap);
+  font: inherit;
+  cursor: pointer;
+}
+
+.help-card h2,
+.help-card p {
+  margin: 0;
+}
+
+.cue-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.cue-guide > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.75rem;
+}
+
+.cue-guide dt {
+  font-weight: 700;
+}
+
+.cue-guide dd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.play-button {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -0.375rem;
+  border: 2px solid var(--border);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.text-link {
+  align-self: flex-start;
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.icon-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.placement {
+  flex: none;
+  width: 3.5rem;
+}
+
+/* Same pairing as StatusChip: colour plus a symbol, plus a dashed edge for "check". */
+.status-dot {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--on-primary);
+  font-weight: 800;
+}
+
+.status-dot.good {
+  background: var(--good);
+}
+
+.status-dot.check {
+  background: var(--check);
+  outline: 2px dashed var(--check);
+  outline-offset: 2px;
+}
+
+.close-help {
+  margin-top: auto;
+}

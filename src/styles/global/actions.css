@@ -1,0 +1,82 @@
+/* Premium action system: consistent capsules and compact circular utilities across every screen. */
+.finish-link,
+.machine-filters button,
+.rest-controls button,
+.sheet-option,
+.edit-effort label {
+  border-width: 1px;
+  border-color: rgb(20 24 31 / 0.13);
+  background: linear-gradient(180deg, #fffefa, #faf8f4);
+  box-shadow: 0 6px 16px rgb(20 24 31 / 0.075), inset 0 1px 0 #fff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.finish-link,
+.machine-filters button,
+.rest-controls button,
+.edit-effort label {
+  border-radius: 999px;
+}
+
+.sheet-option {
+  border-radius: 1.1rem;
+}
+
+.setup-weight button,
+.edit-stepper-buttons .big-button,
+.play-button {
+  border-width: 1px;
+  border-color: rgb(20 24 31 / 0.13);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fffefa, #faf8f4);
+  box-shadow: 0 5px 14px rgb(20 24 31 / 0.08), inset 0 1px 0 #fff;
+}
+
+.machine-filters button.active {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, #315ae6, var(--primary));
+  color: var(--on-primary);
+  box-shadow: 0 7px 16px rgb(29 78 216 / 0.2);
+}
+
+.edit-effort label.active,
+.choice:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--good-bg);
+  box-shadow: 0 6px 16px rgb(21 128 61 / 0.09);
+}
+
+.end-exercise,
+.big-button.secondary.danger {
+  border-width: 1px;
+  border-radius: 999px;
+  box-shadow: 0 5px 14px rgb(185 28 28 / 0.08);
+}
+
+@media (hover: hover) {
+  .finish-link:hover,
+  .machine-filters button:hover,
+  .rest-controls button:hover,
+  .sheet-option:hover,
+  .edit-effort label:hover,
+  .setup-weight button:hover,
+  .edit-stepper-buttons .big-button:hover,
+  .play-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 9px 20px rgb(20 24 31 / 0.11), inset 0 1px 0 #fff;
+  }
+}
+
+/* Rest: test buttons for screens the real app opens by itself (10b, 10c). */
+.prototype-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+a.prototype-control {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}

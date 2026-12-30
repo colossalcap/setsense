@@ -1,0 +1,349 @@
+/* Premium athletic redesign: one visual language across dashboards, forms and workouts. */
+.top-bar {
+  min-height: 4.35rem;
+  padding-inline: 1.25rem;
+  background: linear-gradient(135deg, rgb(232 240 255 / 0.88), rgb(248 250 255 / 0.74));
+  border-bottom: 1px solid rgb(86 119 224 / 0.12);
+  box-shadow: 0 10px 28px rgb(44 75 170 / 0.07);
+  backdrop-filter: blur(22px) saturate(1.35);
+}
+
+.brand {
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.brand::before {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 0.65rem;
+  background: linear-gradient(145deg, #6381f3, #2148d8 72%);
+  box-shadow: inset 0 0 0 0.32rem rgb(255 255 255 / 0.16), 0 7px 16px rgb(29 78 216 / 0.26);
+}
+
+.help-button,
+.finish-link {
+  border-color: rgb(21 31 48 / 0.09);
+  background: rgb(255 255 255 / 0.88);
+  box-shadow: 0 7px 20px rgb(21 31 48 / 0.075);
+}
+
+.logs-intro {
+  position: relative;
+  min-height: 8.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  overflow: hidden;
+  margin: 0 -0.2rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 93% 18%, rgb(255 255 255 / 0.32) 0 0.35rem, transparent 0.4rem),
+    radial-gradient(circle at 82% 36%, rgb(255 255 255 / 0.16) 0 2.8rem, transparent 2.85rem),
+    linear-gradient(135deg, #172554 0%, #244fd7 58%, #5f7ff3 100%);
+  color: #fff;
+  box-shadow: 0 18px 38px rgb(29 78 216 / 0.22);
+}
+
+.logs-intro::after {
+  content: '';
+  position: absolute;
+  right: -1.6rem;
+  top: -2.7rem;
+  width: 8.5rem;
+  height: 8.5rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5rem rgb(255 255 255 / 0.045), 0 0 0 3rem rgb(255 255 255 / 0.035);
+}
+
+.logs-intro .screen-kicker {
+  color: #dbe5ff;
+}
+
+.logs-intro h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  letter-spacing: -0.045em;
+}
+
+.logs-intro p {
+  max-width: 15rem;
+  margin: 0;
+  color: rgb(255 255 255 / 0.78);
+  font-size: 0.875rem;
+}
+
+.premium-metrics {
+  gap: 0.75rem;
+}
+
+.logs-empty {
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1.4rem 1.1rem 1.1rem;
+  border: 0;
+  text-align: center;
+}
+
+.logs-empty-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 1rem;
+  background: #edf2ff;
+  color: var(--primary);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.logs-empty h2 {
+  margin: 0.25rem 0 0;
+  font-size: 1.05rem;
+}
+
+.logs-empty p {
+  margin: 0 0 0.55rem;
+  font-size: 0.875rem;
+}
+
+.premium-metric {
+  position: relative;
+  min-height: 7.25rem;
+  justify-content: flex-end;
+  gap: 0.12rem;
+  overflow: hidden;
+  padding: 0.9rem;
+  border: 1px solid rgb(21 31 48 / 0.07);
+  background: var(--surface-raised);
+  box-shadow: var(--premium-shadow-soft);
+}
+
+.premium-metric::after {
+  content: '';
+  position: absolute;
+  inset: auto -2rem -3rem auto;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: rgb(29 78 216 / 0.055);
+}
+
+.premium-metric .metric-icon {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: #eaf0ff;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.premium-metric strong {
+  position: relative;
+  z-index: 1;
+  font-size: 1.35rem;
+  letter-spacing: -0.035em;
+}
+
+.premium-metric > span:last-child {
+  position: relative;
+  z-index: 1;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.card.session {
+  border: 0;
+  border-radius: 1.2rem;
+  background: var(--surface-raised);
+  box-shadow: var(--premium-shadow-soft);
+}
+
+.session-row strong {
+  font-size: 0.93rem;
+  letter-spacing: -0.015em;
+}
+
+.session-row .meta {
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+}
+
+.session-row .chevron {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--primary);
+}
+
+.card.session.session-tinted {
+  border: 1px solid rgb(201 206 214 / 0.58);
+  background:
+    linear-gradient(155deg, rgb(255 254 250 / 0.98), rgb(255 250 245 / 0.88));
+  border-radius: 1.15rem;
+  box-shadow: 0 8px 22px rgb(50 45 38 / 0.07);
+}
+
+.card.session.session-tinted .chevron {
+  background: rgb(231 237 255 / 0.92);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px rgb(29 78 216 / 0.05);
+}
+
+.edit-set-screen {
+  gap: 0.85rem;
+  padding-inline: 1.25rem;
+  background:
+    radial-gradient(circle at 110% 6%, rgb(29 78 216 / 0.09), transparent 11rem),
+    var(--bg);
+}
+
+.edit-set-screen::before {
+  content: 'SET DETAILS';
+  margin-top: 0.15rem;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.evaluation-header {
+  min-height: 4rem;
+  border-bottom-color: rgb(21 31 48 / 0.08);
+}
+
+.edit-set-header > strong {
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+
+.log-exercise {
+  gap: 0.45rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.log-exercise select {
+  min-height: 3.6rem;
+  border: 1px solid rgb(21 31 48 / 0.09);
+  border-radius: 1.1rem;
+  background: var(--surface-raised);
+  box-shadow: var(--premium-shadow-soft);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.edit-stepper-card {
+  min-height: 6rem;
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 1.3rem;
+  background: var(--surface-raised);
+  box-shadow: var(--premium-shadow-soft);
+}
+
+.edit-stepper-card small:first-child {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.edit-stepper-card output {
+  margin-top: 0.08rem;
+  font-size: 1.45rem;
+  letter-spacing: -0.035em;
+}
+
+.edit-stepper-buttons {
+  gap: 0.65rem;
+}
+
+.edit-stepper-buttons .big-button {
+  width: 3rem;
+  min-height: 3rem;
+  border: 0;
+}
+
+.edit-effort {
+  gap: 0.55rem;
+  padding-top: 0.25rem;
+}
+
+.edit-effort legend {
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.edit-effort label {
+  min-height: 3.1rem;
+  border: 0;
+}
+
+.edit-effort label.active {
+  color: var(--primary);
+}
+
+.edit-set-actions {
+  position: sticky;
+  bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); /* just above the bottom bar */
+  z-index: 2;
+  padding-top: 0.65rem;
+  padding-bottom: 0.15rem;
+  background: linear-gradient(to bottom, transparent, var(--bg) 24%);
+}
+
+.edit-set-actions .big-button.primary {
+  min-height: 3.6rem;
+  box-shadow: 0 14px 28px rgb(29 78 216 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+
+.bottom-bar {
+  height: calc(var(--bar-h) + env(safe-area-inset-bottom));
+  padding: 0.3rem 0.5rem env(safe-area-inset-bottom);
+  border-top-color: rgb(21 31 48 / 0.065);
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 -12px 32px rgb(21 31 48 / 0.065);
+}
+
+.bottom-bar a {
+  position: relative;
+  margin: 0.2rem;
+  border-radius: 1rem;
+}
+
+.bottom-bar a[aria-current='page'] {
+  background: #edf2ff;
+  box-shadow: none;
+}
+
+.bottom-bar a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: -0.48rem;
+  width: 1.9rem;
+  height: 0.2rem;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+/* Logs (14): one card per workout. */
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}

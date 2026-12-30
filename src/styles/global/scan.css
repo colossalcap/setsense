@@ -1,0 +1,37 @@
+/* Name-plate scan (5): live camera with a dashed box over the part that gets read. */
+.viewfinder {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  max-height: 45dvh;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--text);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.viewfinder.lit {
+  background: var(--muted);
+}
+
+.big-button.torch-on {
+  color: var(--good);
+  background: var(--good-bg);
+  border-color: var(--good);
+}
+
+.viewfinder-box {
+  position: absolute;
+  inset: 30% 10%;
+  border: 3px dashed var(--on-primary);
+  border-radius: var(--radius);
+}
+
+/* Outlined, for a secondary destructive button (Edit set). Profile's confirm uses the filled .big-button.danger. */
+.big-button.secondary.danger {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--danger);
+}

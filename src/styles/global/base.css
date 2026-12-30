@@ -1,0 +1,284 @@
+/* SetSense shared tokens. Mobile-first, sized for a phone held upright. */
+:root {
+  --app-canvas: #f2f5fb;
+  --bg: var(--app-canvas);
+  --tile: #eceef2; /* grey tiles and strips: Logs, summary, workout context */
+  --surface: #fffefa;
+  --text: #14181f;
+  --muted: #5b6472;
+  --primary: #1d4ed8;
+  --on-primary: #ffffff;
+  --border: #d7d4cf;
+
+  --good: #15803d; /* green + tick */
+  --good-bg: #dcfce7;
+  --check: #c2410c; /* orange + "!" + dashed */
+  --check-bg: #fff1e6;
+  --check-text: #9a3412; /* orange text on --check-bg */
+  --rest: #0f766e; /* teal: the rest countdown */
+  --danger: #b91c1c; /* red: delete */
+
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.25rem;
+  --text-rep: 5rem; /* rep count */
+  --tap: 3.125rem; /* button height for a sweaty thumb */
+  --radius: 1rem;
+  --gap: 1rem;
+  --bar-h: 4.55rem; /* bottom bar height; .rest-actions sits just above it */
+  --shadow-sm: 0 1px 2px rgb(20 24 31 / 0.06), 0 3px 10px rgb(20 24 31 / 0.04);
+  --shadow-md: 0 8px 24px rgb(20 24 31 / 0.1);
+  --surface-raised: #ffffff;
+  --surface-soft: #f4f6fa;
+  --ink-soft: #6d7480;
+  --premium-shadow-soft: 0 6px 20px rgb(24 31 46 / 0.065);
+  --glass: rgb(255 255 255 / 0.78);
+  --font-display: Inter, 'Segoe UI Variable Display', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-body: Inter, 'Segoe UI Variable Text', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --tracking-display: -0.052em;
+  --tracking-heading: -0.032em;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 14px floor; <small> would otherwise be 13px. */
+small {
+  font-size: 0.875rem;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 450;
+  line-height: 1.45;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-synthesis: none;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+  scrollbar-width: none;
+  background:
+    radial-gradient(circle at 18% 14%, rgb(58 91 210 / 0.09), transparent 24rem),
+    radial-gradient(circle at 84% 82%, rgb(231 167 99 / 0.09), transparent 26rem),
+    #e9edf4;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--gap);
+}
+
+/* App-wide premium athletic hierarchy. */
+h1,
+h2,
+strong,
+.brand {
+  font-family: var(--font-display);
+}
+
+.screen-kicker {
+  color: var(--primary);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.layout {
+  min-height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: none;
+}
+
+.layout::-webkit-scrollbar {
+  display: none;
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.625rem var(--gap);
+}
+
+.brand {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: -0.03em;
+}
+
+.brand::before {
+  content: '';
+  flex: none;
+}
+
+.top-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Plain text, not a warning colour: it's an ordinary way out, and it asks before ending anything. */
+.finish-link {
+  min-height: 2.75rem; /* 44 to 48 px thumb targets (Mobile Interaction lecture) */
+  padding: 0 0.75rem;
+  border: 2px solid var(--border);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Finish workout? confirm: a card at the bottom of the screen, within thumb reach. */
+.sheet {
+  width: 100%;
+  max-width: 27rem;
+  margin: auto auto 0;
+  padding: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: var(--text);
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: var(--gap) var(--gap) calc(var(--gap) + env(safe-area-inset-bottom));
+}
+
+.sheet-body h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+/* Screen 10c: a rest-screen interruption shown as a bottom pop-out. */
+.screen:has(.is-this-you-screen) {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+.is-this-you-screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #fff;
+}
+
+.is-this-you-rest {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding-bottom: 3rem;
+}
+
+.is-this-you-rest span {
+  font-size: 4rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.is-this-you-rest small {
+  font-size: 0.875rem;
+}
+
+.is-this-you-sheet {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.is-this-you-handle {
+  width: 2.5rem;
+  height: 0.25rem;
+  align-self: center;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.is-this-you-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.is-this-you-title-row h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.is-this-you-person {
+  width: 1.5rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.is-this-you-sheet p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.is-this-you-sheet .big-button {
+  min-height: 3rem;
+}
+
+.is-this-you-privacy {
+  text-align: center;
+  font-size: 0.875rem;
+}

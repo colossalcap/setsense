@@ -141,7 +141,7 @@
   line-height: 1.35;
 }
 
-/* Effort as a plain word (report issue 13): same pill shape as a status chip, no "!" or orange. */
+/* Effort as a plain word: same pill shape as a status chip, no "!" or orange. */
 .effort-badge {
   align-self: flex-start;
   display: inline-flex;
